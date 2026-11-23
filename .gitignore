@@ -1,0 +1,6 @@
+~$*.docx
+scripts/_tmp_html/
+scripts/_edge_profile/
+scripts/_proto_preview.png
+.DS_Store
+Thumbs.db
