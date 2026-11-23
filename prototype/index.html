@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prototipe Interaktif Duolingo UX (Worksheet 8 &amp; 12) — Akun Gratis</title>
+<style>
+  :root {
+    --duo-green: #58CC02;
+    --duo-green-lip: #58A700;
+    --duo-green-soft: #D7FFB8;
+    --duo-green-ink: #46A302;
+    --duo-blue: #1CB0F6;
+    --duo-blue-lip: #1899D6;
+    --duo-blue-soft: #DDF4FF;
+    --duo-blue-ink: #1485BD;
+    --duo-orange: #FF9600;
+    --duo-orange-lip: #E08200;
+    --duo-orange-soft: #FFF4E5;
+    --duo-red: #FF4B4B;
+    --duo-red-lip: #EA2B2B;
+    --duo-red-soft: #FFDFE0;
+    --duo-yellow: #FFC800;
+    --duo-yellow-lip: #E5A900;
+    --duo-yellow-soft: #FFF9DB;
+    --duo-purple: #6E44FF;
+    --duo-purple-2: #8E54E9;
+    --ink: #3C3C3C;
+    --ink-strong: #1F2937;
+    --ink-muted: #777777;
+    --line: #E5E5E5;
+    --line-dark: #CECECE;
+    --bg-stage: #F0F4F8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Nunito", "Segoe UI Rounded", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: var(--bg-stage);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP PRESENTATION BAR */
+  .topbar {
+    background: #1B2838;
+    color: #FFFFFF;
+    padding: 11px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 3px solid #0F172A;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .topbar-badge {
+    background: var(--duo-green);
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .topbar-title { font-size: 15px; font-weight: 800; color: #FFFFFF; }
+  .topbar-sub { font-size: 11.5px; color: #CBD5E1; font-weight: 600; }
+  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tb-btn {
+    border: 2px solid #334155;
+    border-bottom: 4px solid #0F172A;
+    background: #27374D;
+    color: #FFFFFF;
+    padding: 6px 13px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.08s;
+  }
+  .tb-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .tb-btn.green { background: var(--duo-green); border-color: var(--duo-green-lip); border-bottom-color: #3E7B00; }
+
+  /* STAGE */
+  .stage {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 20px 24px;
+    max-width: 1380px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* PHONE SHELL */
+  .phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .phone {
+    width: 390px;
+    height: 804px;
+    background: #FFFFFF;
+    border: 4px solid #1E293B;
+    border-radius: 38px;
+    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .phone-status {
+    height: 28px;
+    background: #FFFFFF;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #4B5563;
+    flex-shrink: 0;
+  }
+  .app-header {
+    padding: 8px 14px 10px;
+    border-bottom: 2px solid var(--line);
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .app-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #FFFFFF;
+  }
+  .app-body::-webkit-scrollbar { width: 5px; }
+  .app-body::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 999px; }
+
+  /* DUOLINGO HEADER PILLS */
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    background: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.12s;
+  }
+  .stat-pill:hover { background: #F7F7F7; }
+  .stat-pill.orange { color: #EA7C00; background: var(--duo-orange-soft); border-color: #FFD8A8; }
+  .stat-pill.shield { color: var(--duo-blue-ink); background: var(--duo-blue-soft); border-color: #99DEFF; }
+  .stat-pill.energy-ok { color: #3D8B00; background: #F0FCE4; border-color: #BCEF8E; }
+  .stat-pill.energy-low { color: #D96B00; background: var(--duo-orange-soft); border-color: #FFD8A8; }
+  .stat-pill.energy-zero { color: var(--duo-red-lip); background: var(--duo-red-soft); border-color: #FFB3B5; }
+  .stat-pill.blue { color: var(--duo-blue-ink); background: var(--duo-blue-soft); border-color: #99DEFF; }
+
+  /* DUOLINGO TACTILE 3D BUTTONS */
+  .duo-btn {
+    width: 100%;
+    border: 2px solid transparent;
+    border-bottom-width: 4px;
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    transition: transform 0.06s, filter 0.12s;
+  }
+  .duo-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .duo-btn.green { background: var(--duo-green); border-color: var(--duo-green-lip); color: #FFFFFF; }
+  .duo-btn.green:hover { filter: brightness(1.03); }
+  .duo-btn.blue { background: var(--duo-blue); border-color: var(--duo-blue-lip); color: #FFFFFF; }
+  .duo-btn.blue:hover { filter: brightness(1.03); }
+  .duo-btn.red { background: var(--duo-red); border-color: var(--duo-red-lip); color: #FFFFFF; }
+  .duo-btn.white { background: #FFFFFF; border-color: var(--line-dark); color: var(--duo-blue-ink); }
+  .duo-btn.white:hover { background: #F7F7F7; }
+  .duo-btn.ghost { background: transparent; border: 2px dashed #CECECE; border-bottom-width: 2px; color: var(--ink-muted); text-transform: none; font-size: 12px; padding: 9px 12px; }
+  .duo-btn.ghost:hover { background: #F9FAFB; color: var(--ink); }
+  .duo-btn.sm { width: auto; padding: 7px 11px; font-size: 11.5px; border-radius: 12px; border-bottom-width: 3px; text-transform: none; letter-spacing: 0; white-space: nowrap; flex-shrink: 0; }
+
+  /* DUOLINGO CARDS & BADGES */
+  .free-pill {
+    background: #F0FCE4;
+    border: 2px solid #BCEF8E;
+    color: #3D8B00;
+    border-radius: 12px;
+    padding: 7px 11px;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .unit-banner {
+    background: var(--duo-green);
+    border-bottom: 4px solid var(--duo-green-lip);
+    border-radius: 18px;
+    padding: 13px 14px;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .unit-banner-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .unit-kicker { font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.92; }
+  .unit-title { font-size: 17px; font-weight: 900; line-height: 1.2; }
+  .guidebook-btn {
+    background: rgba(255, 255, 255, 0.18);
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    border-bottom: 3px solid rgba(0, 0, 0, 0.18);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 8px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: inherit;
+    width: 100%;
+    transition: background 0.12s;
+  }
+  .guidebook-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+  /* WINDING LEARNING PATH */
+  .path-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    position: relative;
+  }
+  .path-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+  }
+  .path-node-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+  }
+  .start-bubble {
+    background: #FFFFFF;
+    color: var(--duo-green-ink);
+    border: 2px solid var(--line-dark);
+    border-radius: 12px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    box-shadow: 0 3px 0 var(--line);
+    cursor: pointer;
+    animation: bob 1.8s infinite ease-in-out;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .node-circle {
+    width: 68px;
+    height: 62px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 900;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.08s;
+  }
+  .node-circle.done {
+    background: var(--duo-yellow);
+    box-shadow: 0 6px 0 var(--duo-yellow-lip);
+    color: #92400E;
+  }
+  .node-circle.active {
+    background: var(--duo-green);
+    box-shadow: 0 7px 0 var(--duo-green-lip), 0 0 0 6px rgba(88, 204, 2, 0.18);
+    color: #FFFFFF;
+  }
+  .node-circle.active:active { transform: translateY(3px); box-shadow: 0 4px 0 var(--duo-green-lip); }
+  .node-circle.locked {
+    background: #E5E5E5;
+    box-shadow: 0 6px 0 #AFAFAF;
+    color: #9CA3AF;
+    cursor: default;
+  }
+  .node-lbl { font-size: 11px; font-weight: 800; color: var(--ink-muted); margin-top: 4px; }
+  .node-lbl.active-lbl { color: var(--duo-green-ink); }
+  .owl-side {
+    position: absolute;
+    right: 16px;
+    top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* CARD STYLES */
+  .duo-card {
+    border: 2px solid var(--line);
+    border-bottom-width: 4px;
+    border-radius: 16px;
+    padding: 13px;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .duo-card.blue { background: var(--duo-blue-soft); border-color: #99DEFF; color: #0B557A; }
+  .duo-card.yellow { background: var(--duo-yellow-soft); border-color: #FDE047; color: #78350F; }
+  .duo-card.green { background: #F0FCE4; border-color: #BCEF8E; color: #2D6A00; }
+  .duo-card.red { background: var(--duo-red-soft); border-color: #FFB3B5; color: #991B1B; }
+  .duo-card.dashed { border-style: dashed; border-bottom-width: 2px; background: #FAFAFA; }
+  .duo-card.super {
+    background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 55%, #2563EB 100%);
+    border-color: #4C1D95;
+    color: #FFFFFF;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    height: 62px;
+    border-top: 2px solid var(--line);
+    background: #FFFFFF;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 4px 6px;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .nav-btn {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-family: inherit;
+    position: relative;
+  }
+  .nav-btn:hover { background: #F7F7F7; }
+  .nav-btn.active {
+    background: var(--duo-blue-soft);
+    border-color: #84D8FF;
+    color: var(--duo-blue-ink);
+  }
+  .nav-badge {
+    position: absolute;
+    top: 3px;
+    right: 16px;
+    background: var(--duo-red);
+    color: #FFFFFF;
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 999px;
+  }
+
+  /* EXERCISE ELEMENTS */
+  .duo-progress {
+    height: 14px;
+    background: #E5E5E5;
+    border-radius: 999px;
+    overflow: hidden;
+    flex: 1;
+    position: relative;
+  }
+  .duo-progress-fill {
+    height: 100%;
+    background: var(--duo-green);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+    position: relative;
+  }
+  .duo-progress-fill::after {
+    content: "";
+    position: absolute;
+    top: 3px; left: 8px; right: 8px; height: 3px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+  }
+  .opt-card {
+    width: 100%;
+    text-align: left;
+    border: 2px solid var(--line);
+    border-bottom: 4px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 13px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-family: inherit;
+    transition: all 0.1s;
+  }
+  .opt-card:hover:not(:disabled) { background: #F7F7F7; }
+  .opt-card.selected { background: var(--duo-blue-soft); border-color: #84D8FF; border-bottom-color: var(--duo-blue); color: var(--duo-blue-ink); }
+  .opt-card.correct { background: var(--duo-green-soft); border-color: var(--duo-green); border-bottom-color: var(--duo-green-lip); color: var(--duo-green-ink); }
+  .opt-card.wrong { background: var(--duo-red-soft); border-color: var(--duo-red); border-bottom-color: var(--duo-red-lip); color: var(--duo-red-lip); }
+  .opt-num {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    border: 2px solid var(--line-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+  .opt-card.selected .opt-num { border-color: var(--duo-blue); color: var(--duo-blue-ink); background: #FFFFFF; }
+  .opt-card.correct .opt-num { border-color: var(--duo-green); color: var(--duo-green-ink); background: #FFFFFF; }
+  .opt-card.wrong .opt-num { border-color: var(--duo-red); color: var(--duo-red-lip); background: #FFFFFF; }
+
+  /* DUOLINGO BOTTOM FEEDBACK DRAWER */
+  .feedback-drawer {
+    padding: 14px 15px 15px;
+    border-top: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .feedback-drawer.neutral { background: #FFFFFF; border-top-color: var(--line); }
+  .feedback-drawer.ok { background: var(--duo-green-soft); border-top-color: #A5EC78; color: var(--duo-green-ink); }
+  .feedback-drawer.err { background: var(--duo-red-soft); border-top-color: #FFB3B5; color: var(--duo-red-lip); }
+  .feedback-drawer.warn { background: var(--duo-yellow-soft); border-top-color: #FDE047; color: #854D0E; }
+
+  .waveform { display: flex; align-items: center; justify-content: center; gap: 4px; height: 18px; }
+  .wave-bar { width: 4px; height: 6px; border-radius: 4px; background: var(--duo-blue); }
+  .waveform.playing .wave-bar { animation: pulseWave 0.55s infinite ease-in-out alternate; }
+  .waveform.playing .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+  .waveform.playing .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+  .waveform.playing .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+  .waveform.playing .wave-bar:nth-child(5) { animation-delay: 0.15s; }
+  @keyframes pulseWave { from { height: 5px; } to { height: 17px; } }
+
+  /* STATS CARDS RESULT SCREEN */
+  .stat-box {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    background: #FFFFFF;
+  }
+  .stat-box-head {
+    padding: 4px 6px;
+    font-size: 10px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .stat-box-val {
+    padding: 10px 6px;
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  /* MODAL SHEET INSIDE PHONE */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 14px;
+    z-index: 30;
+  }
+  .modal-sheet {
+    width: 100%;
+    background: #FFFFFF;
+    border: 2px solid var(--line-dark);
+    border-radius: 22px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+  }
+
+  /* PRESENTER PANEL */
+  .presenter {
+    flex: 1;
+    max-width: 660px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .presenter.hidden { display: none; }
+  .p-card {
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 15px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+  .p-title { font-size: 13.5px; font-weight: 900; color: #1E293B; display: flex; justify-content: space-between; align-items: center; }
+  .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .bc-step {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 10px;
+    border: 2px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #475569;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .bc-step.active { background: var(--duo-green); color: #FFFFFF; border-color: var(--duo-green-lip); }
+  .bc-step.support.active { background: var(--duo-blue); color: #FFFFFF; border-color: var(--duo-blue-lip); }
+  .bc-arrow { font-weight: 900; color: #94A3B8; }
+  .jump-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .p-btn {
+    border: 2px solid #E2E8F0;
+    border-bottom: 3px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #1E293B;
+    padding: 8px 10px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+  }
+  .p-btn:hover { background: #F8FAFC; }
+  .p-btn.active { background: var(--duo-blue); color: #FFFFFF; border-color: var(--duo-blue-lip); }
+  .p-btn.err-sim { background: var(--duo-red-soft); border-color: #FFB3B5; color: #991B1B; }
+  .p-btn.warn-sim { background: var(--duo-yellow-soft); border-color: #FDE047; color: #854D0E; }
+  .p-btn.ok-sim { background: var(--duo-blue-soft); border-color: #84D8FF; color: var(--duo-blue-ink); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ux-tag {
+    font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: var(--duo-green-soft); color: var(--duo-green-ink); border: 1.5px solid #A5EC78;
+  }
+  .chk-tag {
+    font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 8px;
+    background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1;
+  }
+
+  .lbl-xs { font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; }
+  .h-title { font-size: 16px; font-weight: 900; color: var(--ink-strong); line-height: 1.25; }
+  .h-sub { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; font-weight: 600; }
+
+  @media (max-width: 960px) {
+    .stage { flex-direction: column; align-items: center; padding: 14px; }
+    .presenter { max-width: 440px; width: 100%; }
+    .jump-grid { grid-template-columns: repeat(2, 1fr); }
+    .sim-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 430px) {
+    .phone { width: 100%; max-width: 390px; height: 760px; border-radius: 26px; }
+  }
+
+  /* SHOWCASE SNAPSHOT MODE (?showcase=s1..s6) */
+  body.showcase-mode {
+    background: #F4F5F7;
+    overflow: hidden;
+  }
+  body.showcase-mode .topbar,
+  body.showcase-mode .stage { display: none; }
+  .showcase-canvas {
+    width: 100vw;
+    height: 100vh;
+    padding: 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #F4F5F7;
+  }
+  .showcase-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #CBD5E1;
+    flex-shrink: 0;
+  }
+  .showcase-kicker { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: #475569; }
+  .showcase-title { font-size: 16.5px; font-weight: 900; color: #0F172A; }
+  .showcase-pill {
+    font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+    background: #58CC02; color: #FFFFFF; white-space: nowrap; flex-shrink: 0;
+  }
+  .showcase-grid {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  .showcase-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .showcase-cap {
+    font-size: 11.5px; font-weight: 800; color: #1E293B;
+    background: #E2E8F0; border: 1.5px solid #94A3B8;
+    padding: 3px 13px; border-radius: 999px;
+  }
+  body.showcase-mode .phone { height: 760px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-badge">High-Fidelity Duolingo UX</span>
+    <div>
+      <div class="topbar-title">Prototipe Interaktif Redesain Duolingo Akun Gratis (Acuan PRD Worksheet 8)</div>
+      <div class="topbar-sub">Uday Abdul Rozaq Wakid (NIM: 202310370311272) • Persona: Rizky Ramadhan • 6 Layar Terhubung</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="tb-btn" id="togglePanelBtn" onclick="togglePresenter()">Sembunyikan Panel Presenter</button>
+    <button class="tb-btn green" onclick="resetPrototype()">↻ Reset Prototipe</button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="phone-wrap">
+    <div class="phone" id="phoneFrame" aria-label="Prototipe Aplikasi Duolingo Redesain"></div>
+    <div style="font-size:12px; color:#475569; font-weight:800;" id="phoneSubCaption"></div>
+  </section>
+
+  <aside class="presenter" id="presenterPanel">
+    <div class="p-card">
+      <div class="p-title">
+        <span>Alur Interaksi Utama (Template Bagian C)</span>
+        <span style="font-size:11px; color:#64748B;">6 Layar Terhubung</span>
+      </div>
+      <div class="breadcrumb" id="flowBreadcrumb"></div>
+      <div style="font-size:11.5px; color:#475569; line-height:1.45; font-weight:600;">
+        <b>Alur Utama:</b> Start (S1) → Action (S2) → Task (S3) → Recovery (S4) → Result (S5) &nbsp;|&nbsp; <b>Pendukung:</b> S1/S5 → Mode Jeda Sakit (S6).
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-title"><span>Navigasi Cepat Antar Layar</span></div>
+      <div class="jump-grid" id="quickJumpGrid"></div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-title"><span>Simulasi Cepat Kebutuhan UX Worksheet 8</span></div>
+      <div class="sim-grid">
+        <button class="p-btn" onclick="simEmptyState()">📭 Empty State Bank Catatan (S1)</button>
+        <button class="p-btn err-sim" onclick="simWrongAnswerAndEmptyEnergy()">🪫 Salah + Baterai 0/5 → Refill (S3→S4)</button>
+        <button class="p-btn warn-sim" onclick="simAudioError()">⚠ Error Audio Listening (UX-05)</button>
+        <button class="p-btn ok-sim" onclick="simSickMode()">🛡 Mode Jeda Darurat / Sakit (UX-03)</button>
+      </div>
+    </div>
+
+    <div class="p-card" id="uxContextCard"></div>
+  </aside>
+</main>
+
+<script>
+// =========================================================================
+// INLINE SVG ASSETS (FLAG, STREAK FLAME, SHIELD, ENERGY, MASCOT OWL)
+// =========================================================================
+function ukFlagSvg() {
+  return `<svg width="24" height="17" viewBox="0 0 24 17" style="border-radius:4px; border:1px solid #CBD5E1; flex-shrink:0;">
+    <rect width="24" height="17" fill="#012169"/>
+    <path d="M0,0 L24,17 M24,0 L0,17" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M0,0 L24,17 M24,0 L0,17" stroke="#C8102E" stroke-width="1.4"/>
+    <path d="M12,0 V17 M0,8.5 H24" stroke="#FFFFFF" stroke-width="5"/>
+    <path d="M12,0 V17 M0,8.5 H24" stroke="#C8102E" stroke-width="2.8"/>
+  </svg>`;
+}
+
+function flameSvg(size = 18) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
+    <path d="M12.5 2C12.5 2 18 6.5 18 12.5C18 16.64 15.31 20 12 20C8.69 20 6 16.64 6 12.5C6 10.1 7.05 7.95 8.5 6.4C8.5 6.4 8.3 9.2 10.2 10C9.8 6.8 12.5 2 12.5 2Z" fill="#FF9600"/>
+    <path d="M12 11.5C12 11.5 14.5 13.5 14.5 16C14.5 17.66 13.38 19 12 19C10.62 19 9.5 17.66 9.5 16C9.5 14.3 12 11.5 12 11.5Z" fill="#FFC800"/>
+  </svg>`;
+}
+
+function shieldSvg(size = 18) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
+    <path d="M12 2.5L4.5 5.5V11.2C4.5 16.05 7.7 20.5 12 21.8C16.3 20.5 19.5 16.05 19.5 11.2V5.5L12 2.5Z" fill="#1CB0F6" stroke="#1899D6" stroke-width="1.5"/>
+    <path d="M9 12.2L11.2 14.4L15.4 9.8" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function energySvg(size = 18, color = '#58CC02') {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
+    <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" fill="${color}" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function owlSvg(mood = 'happy', size = 76) {
+  let prop = '';
+  let brows = '';
+  let belly = '#89E219';
+  let body = '#58CC02';
+
+  if (mood === 'glasses') {
+    prop = `
+      <circle cx="31" cy="36" r="10.5" fill="none" stroke="#1CB0F6" stroke-width="2.6"/>
+      <circle cx="57" cy="36" r="10.5" fill="none" stroke="#1CB0F6" stroke-width="2.6"/>
+      <line x1="41.5" y1="36" x2="46.5" y2="36" stroke="#1CB0F6" stroke-width="2.6"/>
+      <rect x="26" y="64" width="36" height="16" rx="4" fill="#1CB0F6" stroke="#1899D6" stroke-width="2"/>
+      <line x1="44" y1="64" x2="44" y2="80" stroke="#FFFFFF" stroke-width="2"/>
+    `;
+  } else if (mood === 'sad') {
+    brows = `
+      <path d="M23 26 L36 29" stroke="#3E7B00" stroke-width="3" stroke-linecap="round"/>
+      <path d="M65 26 L52 29" stroke="#3E7B00" stroke-width="3" stroke-linecap="round"/>
+    `;
+    prop = `<circle cx="69" cy="64" r="11" fill="#FF4B4B" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M70 57L65 65H69.5L68.5 71L74 63H69.5L70 57Z" fill="#FFFFFF"/>`;
+  } else if (mood === 'shield') {
+    prop = `
+      <path d="M24 55 Q44 63 64 55 L62 63 Q44 71 26 63 Z" fill="#1CB0F6"/>
+      <path d="M65 53 L76 57 V65 C76 72 71 77 65 79 C59 77 54 72 54 65 V57 L65 53 Z" fill="#1CB0F6" stroke="#FFFFFF" stroke-width="2"/>
+      <path d="M61 65 L64 68 L69.5 62" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    `;
+  } else if (mood === 'search') {
+    prop = `
+      <circle cx="66" cy="62" r="9" fill="#DDF4FF" stroke="#1899D6" stroke-width="3"/>
+      <line x1="72" y1="69" x2="79" y2="76" stroke="#1899D6" stroke-width="3.5" stroke-linecap="round"/>
+    `;
+  } else {
+    prop = `
+      <path d="M12 48 Q6 36 16 32" stroke="#58CC02" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M76 48 Q82 36 72 32" stroke="#58CC02" stroke-width="8" stroke-linecap="round" fill="none"/>
+    `;
+  }
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 88 88" style="flex-shrink:0;">
+    <path d="M18 32 C18 14 31 10 44 10 C57 10 70 14 70 32 L72 60 C72 72 60 79 44 79 C28 79 16 72 16 60 Z" fill="${body}"/>
+    <path d="M22 16 L18 8 L30 14 Z" fill="${body}"/>
+    <path d="M66 16 L70 8 L58 14 Z" fill="${body}"/>
+    <ellipse cx="44" cy="60" rx="18" ry="14" fill="${belly}"/>
+    <circle cx="31" cy="36" r="12" fill="#FFFFFF"/>
+    <circle cx="57" cy="36" r="12" fill="#FFFFFF"/>
+    <circle cx="32.5" cy="36" r="6" fill="#1F2937"/>
+    <circle cx="55.5" cy="36" r="6" fill="#1F2937"/>
+    <circle cx="34.5" cy="33.5" r="2.2" fill="#FFFFFF"/>
+    <circle cx="57.5" cy="33.5" r="2.2" fill="#FFFFFF"/>
+    <path d="M40 42 L44 49 L48 42 Z" fill="#FF9600" stroke="#E08200" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="34" cy="79" rx="6" ry="3.5" fill="#FF9600"/>
+    <ellipse cx="54" cy="79" rx="6" ry="3.5" fill="#FF9600"/>
+    ${brows}
+    ${prop}
+  </svg>`;
+}
+
+// =========================================================================
+// LESSON DATA & UX CONTEXT
+// =========================================================================
+const MAIN_QUESTIONS = [
+  {
+    id: 'q1',
+    type: 'text',
+    label: 'Lengkapi kalimat berikut:',
+    prompt: '"They ____ to the library every afternoon."',
+    options: ['go', 'goes', 'going'],
+    correctIndex: 0,
+    explanation: 'Subjek jamak "They" memakai kata kerja dasar tanpa akhiran -s/-es (go). Akhiran -s/-es hanya dipakai untuk subjek tunggal He, She, atau It.'
+  },
+  {
+    id: 'q2',
+    type: 'listening',
+    label: 'Soal Mendengarkan (Listening):',
+    prompt: 'Dengarkan audio dan pilih arti kalimatnya:',
+    audioSentence: 'She goes to campus every morning.',
+    options: [
+      'Dia pergi ke kampus setiap pagi.',
+      'Mereka belajar bersama di perpustakaan.',
+      'Kami sarapan sebelum bekerja.'
+    ],
+    correctIndex: 0,
+    explanation: 'Audio berbunyi "She goes to campus every morning" yang artinya dia perempuan pergi ke kampus setiap pagi.',
+    fallbackQuestion: {
+      label: 'Soal Pengganti Mode Teks (Tanpa Penalti):',
+      prompt: '"He ____ to campus at 7 AM every day."',
+      options: ['goes', 'go', 'going'],
+      correctIndex: 0,
+      explanation: 'Subjek tunggal "He" membutuhkan tambahan -es pada kata kerja go menjadi "goes". Bentuk dasar go hanya untuk I, You, We, dan They.'
+    }
+  },
+  {
+    id: 'q3',
+    type: 'text',
+    label: 'Pilih kata kerja yang tepat:',
+    prompt: '"She ____ coffee every morning before studying."',
+    options: ['drink', 'drinks', 'drinking'],
+    correctIndex: 1,
+    explanation: 'Subjek tunggal orang ketiga (She) wajib diikuti akhiran -s pada kata kerja dasar menjadi "drinks". Kata kerja tanpa -s hanya dipakai untuk I, You, We, dan They.'
+  },
+  {
+    id: 'q4',
+    type: 'text',
+    label: 'Lengkapi kalimat berikut:',
+    prompt: '"My brother ____ English very well."',
+    options: ['speak', 'speaks', 'speaking'],
+    correctIndex: 1,
+    explanation: '"My brother" setara dengan subjek tunggal "He", sehingga kata kerja dasar speak harus ditambah -s menjadi "speaks".'
+  },
+  {
+    id: 'q5',
+    type: 'text',
+    label: 'Evaluasi akhir Unit 4:',
+    prompt: 'Manakah kalimat Simple Present Tense yang benar?',
+    options: [
+      'He study at 6 AM every day.',
+      'He studies at 6 AM every day.',
+      'He studying at 6 AM every day.'
+    ],
+    correctIndex: 1,
+    explanation: 'Kata kerja berakhiran huruf -y setelah konsonan (study) berubah menjadi -ies (studies) untuk subjek tunggal "He".'
+  }
+];
+
+const REFILL_QUESTIONS = [
+  { prompt: 'Ulasan 1/3: "I ____ a book before sleeping."', options: ['read', 'reads'], correctIndex: 0 },
+  { prompt: 'Ulasan 2/3: "She ____ to music every evening."', options: ['listen', 'listens'], correctIndex: 1 },
+  { prompt: 'Ulasan 3/3: "They ____ English every day."', options: ['speak', 'speaks'], correctIndex: 0 }
+];
+
+const SCREEN_UX_INFO = {
+  1: {
+    name: 'Screen 1 — Beranda Jalur Belajar Duolingo (Start Screen)',
+    uxTags: ['UX-04 Bebas Pop-up', 'UX-02 Catatan Pra-Sesi', 'UX-03 Jeda Streak', 'UX-05 Cache'],
+    checks: ['Navigation', 'Hierarchy', 'CTA', 'Content', 'Empty State'],
+    desc: 'Menggabungkan jalur belajar khas Duolingo (Unit 4 + node stepping-stone) dengan tombol Catatan Tata Bahasa langsung di banner unit, status Akun Gratis transparan tanpa pop-up, dan tab Bank Catatan (Empty State bila 0 kesalahan).'
+  },
+  2: {
+    name: 'Screen 2 — Kartu Catatan Tata Bahasa (Action Screen)',
+    uxTags: ['UX-02 Grammar Notes', 'UX-05 Audio Siap'],
+    checks: ['Navigation', 'Hierarchy', 'CTA', 'Content', 'Feedback'],
+    desc: 'Menyajikan rumus inti Simple Present Tense, aturan subjek berwarna kontras, dan balon contoh kalimat ber-audio siap putar agar pengguna paham pola sebelum menjawab soal.'
+  },
+  3: {
+    name: 'Screen 3 — Layar Latihan Soal Interaktif (Task Screen)',
+    uxTags: ['UX-02 Koreksi 2 Kalimat', 'UX-05 Mitigasi Audio'],
+    checks: ['Navigation', 'CTA', 'Content', 'Feedback', 'Error State'],
+    desc: 'Menggunakan bottom feedback drawer khas Duolingo: saat salah menampilkan kotak pembahasan tata bahasa maks. 2 kalimat, mencatat ke Bank Catatan, serta menyediakan opsi ganti soal non-penalti saat audio bermasalah.'
+  },
+  4: {
+    name: 'Screen 4 — Pemulihan Energi Instan (Moment of Truth)',
+    uxTags: ['UX-01 Practice to Refill', 'US-01 Kuis Kilat 3 Soal'],
+    checks: ['Navigation', 'Hierarchy', 'CTA', 'Feedback', 'Empty State'],
+    desc: 'Menyelesaikan Moment of Truth saat energi 0/5: menampilkan timer regenerasi transparan, opsi sejajar tanpa pemaksaan langganan, dan kuis kilat 3 soal (+2 energi) lalu lanjut tepat ke soal terakhir.'
+  },
+  5: {
+    name: 'Screen 5 — Ringkasan Hasil Belajar (Result Screen)',
+    uxTags: ['UX-04 Promosi Maks 1x + Tombol X', 'UX-03 Akses Jeda'],
+    checks: ['Navigation', 'Hierarchy', 'CTA', 'Content', 'Feedback'],
+    desc: 'Menampilkan metrik XP, Akurasi, dan Streak bergaya Duolingo. Kartu promosi Super Duolingo hanya muncul 1x di akhir sesi dengan tombol tutup (✕) jelas sejak detik pertama.'
+  },
+  6: {
+    name: 'Screen 6 — Mode Jeda Darurat / Sakit (Support Screen)',
+    uxTags: ['UX-03 Streak Pause', 'US-03 Perlindungan 1-3 Hari'],
+    checks: ['Navigation', 'CTA', 'Content', 'Feedback'],
+    desc: 'Melindungi rekor streak 1–3 hari saat pengguna sakit/darurat tanpa stres. Begitu aktif, ikon api di seluruh aplikasi berubah menjadi perisai biru tenang (🛡 Terjaga).'
+  }
+};
+
+function createInitialState() {
+  return {
+    screen: 1,
+    homeTab: 'home',
+    grammarOrigin: 1,
+    battery: 1,
+    maxBattery: 5,
+    regenSeconds: 3 * 3600 + 45 * 60 + 12,
+    streakDays: 124,
+    streakPaused: false,
+    pauseDays: 2,
+    pauseReason: 'Sedang sakit / pemulihan kesehatan',
+    lessonCompleted: false,
+    xpEarned: 0,
+    cacheMb: 28,
+    mistakes: [],
+    qIndex: 0,
+    selectedOpt: null,
+    answerStatus: null,
+    audioPlaying: false,
+    audioErrorMode: false,
+    replacedQ2WithText: false,
+    correctCount: 0,
+    totalAttempts: 0,
+    resumeFromRefillIndex: null,
+    refillPhase: 'empty',
+    refillIndex: 0,
+    refillSelected: null,
+    refillFeedback: null,
+    promoDismissed: false,
+    activeModal: null,
+    toastMsg: ''
+  };
+}
+
+let state = createInitialState();
+let presenterVisible = true;
+
+setInterval(() => {
+  if (state.battery < state.maxBattery) {
+    state.regenSeconds = state.regenSeconds > 1 ? state.regenSeconds - 1 : 4 * 3600;
+    const el = document.getElementById('liveTimerText');
+    if (el) el.textContent = formatHMS(state.regenSeconds);
+    const el2 = document.getElementById('liveTimerModal');
+    if (el2) el2.textContent = formatHMS(state.regenSeconds);
+  }
+}, 1000);
+
+function formatHMS(sec) {
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
+function playFeedbackSound(kind, textToSpeak) {
+  state.audioPlaying = true;
+  render();
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) {
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = kind === 'slow' ? 392 : 523.25;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.34);
+    }
+    if ('speechSynthesis' in window && textToSpeak) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(textToSpeak);
+      u.lang = 'en-US';
+      u.rate = kind === 'slow' ? 0.65 : 0.95;
+      window.speechSynthesis.speak(u);
+    }
+  } catch (e) {}
+  setTimeout(() => { state.audioPlaying = false; render(); }, 1000);
+}
+
+function showToast(msg) {
+  state.toastMsg = msg;
+  render();
+  setTimeout(() => {
+    if (state.toastMsg === msg) { state.toastMsg = ''; render(); }
+  }, 2600);
+}
+
+function goScreen(n) { state.screen = n; state.activeModal = null; render(); }
+function openGrammar(origin) { state.grammarOrigin = origin; state.screen = 2; render(); }
+
+function startLesson() {
+  if (state.battery <= 0) {
+    state.resumeFromRefillIndex = state.qIndex;
+    state.refillPhase = 'empty';
+    state.screen = 4;
+    render();
+    return;
+  }
+  state.qIndex = 0;
+  state.selectedOpt = null;
+  state.answerStatus = null;
+  state.audioErrorMode = false;
+  state.replacedQ2WithText = false;
+  state.correctCount = 0;
+  state.totalAttempts = 0;
+  state.screen = 3;
+  render();
+}
+
+function getActiveQuestion() {
+  const base = MAIN_QUESTIONS[state.qIndex];
+  if (base.id === 'q2' && state.replacedQ2WithText) return base.fallbackQuestion;
+  return base;
+}
+
+function selectExerciseOption(idx) {
+  if (state.answerStatus === 'correct' || state.answerStatus === 'wrong') return;
+  state.selectedOpt = idx;
+  if (state.answerStatus === 'validation') state.answerStatus = null;
+  render();
+}
+
+function checkExerciseAnswer() {
+  if (state.selectedOpt === null) {
+    state.answerStatus = 'validation';
+    render();
+    return;
+  }
+  const q = getActiveQuestion();
+  state.totalAttempts += 1;
+  if (state.selectedOpt === q.correctIndex) {
+    state.answerStatus = 'correct';
+    state.correctCount += 1;
+  } else {
+    state.answerStatus = 'wrong';
+    state.battery = Math.max(0, state.battery - 1);
+    if (!state.mistakes.some(m => m.prompt === q.prompt)) {
+      state.mistakes.push({
+        prompt: q.prompt,
+        chosen: q.options[state.selectedOpt],
+        correct: q.options[q.correctIndex],
+        explanation: q.explanation
+      });
+    }
+  }
+  render();
+}
+
+function nextExerciseStep() {
+  if (state.battery <= 0 && state.answerStatus === 'wrong') {
+    state.resumeFromRefillIndex = state.qIndex;
+    state.refillPhase = 'empty';
+    state.refillIndex = 0;
+    state.refillSelected = null;
+    state.refillFeedback = null;
+    state.screen = 4;
+    render();
+    return;
+  }
+  if (state.qIndex < MAIN_QUESTIONS.length - 1) {
+    state.qIndex += 1;
+    state.selectedOpt = null;
+    state.answerStatus = null;
+    state.audioErrorMode = false;
+    render();
+  } else {
+    finishLesson();
+  }
+}
+
+function finishLesson() {
+  if (!state.lessonCompleted) state.streakDays += 1;
+  state.lessonCompleted = true;
+  state.xpEarned = 25;
+  state.promoDismissed = false;
+  state.screen = 5;
+  render();
+}
+
+function triggerAudioError() { state.audioErrorMode = true; render(); }
+function retryAudioLoad() { state.audioErrorMode = false; playFeedbackSound('normal', MAIN_QUESTIONS[1].audioSentence); }
+function swapToTextQuestion() {
+  state.audioErrorMode = false;
+  state.replacedQ2WithText = true;
+  state.selectedOpt = null;
+  state.answerStatus = null;
+  showToast('Soal Listening diganti ke soal teks — Energi tetap utuh!');
+}
+
+function startRefillQuiz() {
+  state.refillPhase = 'quiz';
+  state.refillIndex = 0;
+  state.refillSelected = null;
+  state.refillFeedback = null;
+  render();
+}
+function selectRefillOpt(idx) { if (!state.refillFeedback) { state.refillSelected = idx; render(); } }
+function checkRefillAnswer() {
+  if (state.refillSelected === null) { showToast('Pilih salah satu jawaban terlebih dahulu.'); return; }
+  const rq = REFILL_QUESTIONS[state.refillIndex];
+  state.refillFeedback = state.refillSelected === rq.correctIndex ? 'ok' : 'fix';
+  render();
+}
+function nextRefillStep() {
+  if (state.refillIndex < REFILL_QUESTIONS.length - 1) {
+    state.refillIndex += 1;
+    state.refillSelected = null;
+    state.refillFeedback = null;
+    render();
+  } else {
+    state.battery = Math.min(state.maxBattery, state.battery + 2);
+    state.refillPhase = 'done';
+    render();
+  }
+}
+function resumeLessonAfterRefill() {
+  state.qIndex = state.resumeFromRefillIndex ?? 0;
+  state.selectedOpt = null;
+  state.answerStatus = null;
+  state.audioErrorMode = false;
+  state.screen = 3;
+  render();
+}
+
+function activateSickMode() { state.streakPaused = true; showToast('Mode Jeda Sakit aktif! Rekor streak aman.'); }
+function deactivateSickMode() { state.streakPaused = false; showToast('Mode jeda diakhiri. Selamat belajar kembali!'); }
+function clearLocalCache() { state.cacheMb = 4; state.activeModal = 'cacheCleared'; render(); }
+
+function togglePresenter() {
+  presenterVisible = !presenterVisible;
+  document.getElementById('presenterPanel').classList.toggle('hidden', !presenterVisible);
+  document.getElementById('togglePanelBtn').textContent = presenterVisible ? 'Sembunyikan Panel Presenter' : 'Tampilkan Panel Presenter';
+}
+
+function resetPrototype() { state = createInitialState(); render(); showToast('Prototipe direset ke kondisi awal.'); }
+function simEmptyState() { state.mistakes = []; state.screen = 1; state.homeTab = 'notes'; render(); }
+function simWrongAnswerAndEmptyEnergy() {
+  state.battery = 1; state.qIndex = 2; state.selectedOpt = 0; state.answerStatus = null; state.audioErrorMode = false; state.screen = 3;
+  checkExerciseAnswer();
+}
+function simAudioError() {
+  state.battery = Math.max(1, state.battery); state.qIndex = 1; state.replacedQ2WithText = false;
+  state.selectedOpt = null; state.answerStatus = null; state.audioErrorMode = true; state.screen = 3; render();
+}
+function simSickMode() { state.streakPaused = false; state.screen = 6; render(); }
+
+function renderStreakPill() {
+  if (state.streakPaused) {
+    return `<button class="stat-pill shield" onclick="goScreen(6)">${shieldSvg(17)} <span>${state.streakDays} • Terjaga</span></button>`;
+  }
+  return `<button class="stat-pill orange" onclick="goScreen(6)">${flameSvg(17)} <span>${state.streakDays}</span></button>`;
+}
+
+function renderEnergyPill() {
+  const cls = state.battery === 0 ? 'energy-zero' : state.battery === 1 ? 'energy-low' : 'energy-ok';
+  const color = state.battery === 0 ? '#EA2B2B' : state.battery === 1 ? '#FF9600' : '#58CC02';
+  return `<button class="stat-pill ${cls}" onclick="state.activeModal='battery'; render();">
+    ${energySvg(16, color)} <span>${state.battery}/${state.maxBattery}</span>
+    <span style="font-size:10.5px; opacity:0.8;" id="liveTimerText">${formatHMS(state.regenSeconds)}</span>
+  </button>`;
+}
+
+function renderBottomNav(activeKey) {
+  return `
+    <nav class="bottom-nav">
+      <button class="nav-btn ${activeKey === 'home' ? 'active' : ''}" onclick="state.homeTab='home'; goScreen(1);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 10.5L12 4L20 10.5V19.5C20 20.05 19.55 20.5 19 20.5H5C4.45 20.5 4 20.05 4 19.5V10.5Z" fill="${activeKey === 'home' ? '#1CB0F6' : '#AFAFAF'}"/><rect x="9.5" y="13.5" width="5" height="7" rx="1" fill="#FFFFFF"/></svg>
+        <span>Belajar</span>
+      </button>
+      <button class="nav-btn ${activeKey === 'notes' ? 'active' : ''}" onclick="state.homeTab='notes'; goScreen(1);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5.5C4 4.4 4.9 3.5 6 3.5H12V20.5H6C4.9 20.5 4 19.6 4 18.5V5.5Z" fill="${activeKey === 'notes' ? '#1CB0F6' : '#AFAFAF'}"/><path d="M20 5.5C20 4.4 19.1 3.5 18 3.5H12V20.5H18C19.1 20.5 20 19.6 20 18.5V5.5Z" fill="${activeKey === 'notes' ? '#84D8FF' : '#CECECE'}"/></svg>
+        <span>Catatan</span>
+        ${state.mistakes.length > 0 ? `<span class="nav-badge">${state.mistakes.length}</span>` : ''}
+      </button>
+      <button class="nav-btn ${activeKey === 'pause' ? 'active' : ''}" onclick="goScreen(6)">
+        ${shieldSvg(22)}
+        <span>Jeda</span>
+      </button>
+      <button class="nav-btn ${activeKey === 'profile' ? 'active' : ''}" onclick="state.homeTab='profile'; goScreen(1);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="4" fill="${activeKey === 'profile' ? '#1CB0F6' : '#AFAFAF'}"/><path d="M5 19.5C5 16.2 8.1 14 12 14C15.9 14 19 16.2 19 19.5" stroke="${activeKey === 'profile' ? '#1CB0F6' : '#AFAFAF'}" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+  `;
+}
+
+// =========================================================================
+// SCREEN 1: BERANDA JALUR BELAJAR DUOLINGO
+// =========================================================================
+function renderScreen1() {
+  let bodyHtml = '';
+  if (state.homeTab === 'home') {
+    bodyHtml = `
+      <div class="free-pill">
+        <span>✓ Akun Gratis Aktif — Tanpa Biaya</span>
+        <span style="font-size:10.5px;">Bebas Pop-up</span>
+      </div>
+
+      <div class="unit-banner">
+        <div class="unit-banner-top">
+          <div>
+            <div class="unit-kicker">Bagian 2, Unit 4</div>
+            <div class="unit-title">Simple Present Tense</div>
+          </div>
+          <span style="background:rgba(255,255,255,0.22); padding:4px 9px; border-radius:999px; font-size:11px; font-weight:900;">
+            ${state.lessonCompleted ? '100% Tuntas' : '40% Progres'}
+          </span>
+        </div>
+        <button class="guidebook-btn" onclick="openGrammar(1)">
+          📘 BACA CATATAN TATA BAHASA (UNIT 4)
+        </button>
+      </div>
+
+      <div class="path-area">
+        <div class="path-row" style="padding-right:64px;">
+          <div class="path-node-wrap">
+            <div class="node-circle done">✓</div>
+            <span class="node-lbl">Pelajaran 1: Kata Kerja Dasar</span>
+          </div>
+        </div>
+
+        <div class="path-row" style="padding-left:20px;">
+          <div class="path-node-wrap">
+            <button class="start-bubble" onclick="startLesson()">${state.lessonCompleted ? 'ULANGI' : 'MULAI'}</button>
+            <button class="node-circle active" onclick="startLesson()">
+              ${state.lessonCompleted ? '★' : '▶'}
+            </button>
+            <span class="node-lbl active-lbl">Pelajaran 2: Subjek He/She/It (5 Soal)</span>
+          </div>
+          <div class="owl-side">
+            ${owlSvg('happy', 74)}
+          </div>
+        </div>
+
+        <div class="path-row" style="padding-right:58px;">
+          <div class="path-node-wrap">
+            <div class="node-circle locked">🔒</div>
+            <span class="node-lbl">Pelajaran 3: Kalimat Tanya</span>
+          </div>
+        </div>
+
+        <div class="path-row">
+          <div class="path-node-wrap">
+            <div class="node-circle ${state.lessonCompleted ? 'done' : 'locked'}">🏆</div>
+            <span class="node-lbl">Trofi Unit 4</span>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (state.homeTab === 'notes') {
+    if (state.mistakes.length === 0) {
+      bodyHtml = `
+        <div class="duo-card dashed" style="align-items:center; text-align:center; padding:26px 16px; gap:12px; margin-top:8px;">
+          ${owlSvg('search', 84)}
+          <div class="h-title">Belum Ada Kesalahan Tercatat</div>
+          <div class="h-sub">
+            Bagus! Kamu belum memiliki riwayat kesalahan di Unit 4. Setiap jawaban keliru saat latihan akan otomatis tersimpan di sini beserta pembahasan tata bahasanya.
+          </div>
+          <button class="duo-btn green" onclick="startLesson()">▶ Mulai Pelajaran Sekarang</button>
+          <button class="duo-btn white" onclick="openGrammar(1)">📘 Baca Catatan Tata Bahasa</button>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="duo-card blue">
+          <div class="lbl-xs">Bank Catatan Kesalahan (${state.mistakes.length} Tersimpan)</div>
+          <div style="font-size:12.5px; font-weight:700;">Tinjau pola kalimat yang sempat keliru agar tidak berulang pada sesi berikutnya.</div>
+        </div>
+        ${state.mistakes.map((m, idx) => `
+          <div class="duo-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="lbl-xs" style="color:#777;">Kesalahan #${idx + 1}</span>
+              <span class="stat-pill energy-ok" style="padding:2px 8px; font-size:11px;">✓ ${m.correct}</span>
+            </div>
+            <div style="font-size:13.5px; font-weight:800;">${m.prompt}</div>
+            <div style="font-size:12px; color:#EA2B2B; font-weight:700;">Pilihanmu sebelumnya: ${m.chosen}</div>
+            <div class="duo-card blue" style="padding:9px 11px; border-bottom-width:2px;">
+              <div style="font-size:12px; font-weight:700;"><b>Pembahasan:</b> ${m.explanation}</div>
+            </div>
+          </div>
+        `).join('')}
+        <button class="duo-btn blue" onclick="openGrammar(1)">📘 Buka Catatan Tata Bahasa</button>
+      `;
+    }
+  } else {
+    bodyHtml = `
+      <div class="duo-card" style="flex-direction:row; align-items:center; gap:14px;">
+        ${owlSvg('happy', 66)}
+        <div>
+          <div class="lbl-xs" style="color:var(--duo-blue-ink);">Persona Acuan WS 8</div>
+          <div class="h-title">Rizky Ramadhan</div>
+          <div class="h-sub">Mahasiswa • Akun Gratis Harian</div>
+        </div>
+      </div>
+      <div class="free-pill"><span>✓ Status: Akun Gratis Aktif — Tanpa Biaya</span></div>
+      <div class="duo-card">
+        <div class="lbl-xs" style="color:#777;">Manajemen Memori &amp; Performa (UX-05)</div>
+        <div style="font-size:13px; font-weight:800;">Cache Audio &amp; Aset Lokal: ${state.cacheMb} MB / 100 MB</div>
+        <div class="duo-progress" style="height:10px; flex:none;">
+          <div class="duo-progress-fill" style="width:${state.cacheMb}%; background:var(--duo-blue);"></div>
+        </div>
+        <div class="h-sub">Pembersihan otomatis aktif di atas 100 MB agar aplikasi tetap ringan dan bebas lag.</div>
+        <button class="duo-btn white sm" onclick="clearLocalCache()">🧹 Bersihkan Cache Lokal Sekarang</button>
+      </div>
+      <div class="duo-card ${state.streakPaused ? 'blue' : ''}">
+        <div class="lbl-xs">Perlindungan Konsistensi (UX-03)</div>
+        <div style="font-size:13px; font-weight:800;">${state.streakPaused ? '🛡 Mode Jeda Sakit Aktif' : '🔥 Streak Aktif (' + state.streakDays + ' Hari)'}</div>
+        <button class="duo-btn blue sm" onclick="goScreen(6)">🛡 Kelola Mode Jeda Darurat / Sakit</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="phone-status"><span>09:41</span><span>Wi-Fi • 86%</span></div>
+    <div class="app-header">
+      <div class="stat-pill" style="cursor:default;">${ukFlagSvg()} <span>Inggris</span></div>
+      ${renderStreakPill()}
+      ${renderEnergyPill()}
+    </div>
+    <div class="app-body">${bodyHtml}</div>
+    ${renderBottomNav(state.homeTab)}
+  `;
+}
+
+// =========================================================================
+// SCREEN 2: KARTU CATATAN TATA BAHASA (GRAMMAR NOTES)
+// =========================================================================
+function renderScreen2() {
+  const fromExercise = state.grammarOrigin === 3;
+  return `
+    <div class="phone-status"><span>09:42</span><span>Wi-Fi • 86%</span></div>
+    <div class="app-header">
+      <button class="duo-btn white sm" onclick="goScreen(${fromExercise ? 3 : 1})">← Kembali</button>
+      <span style="font-size:14px; font-weight:900;">Catatan Tata Bahasa</span>
+      <span class="stat-pill blue" style="font-size:11px; padding:4px 8px;">Unit 4</span>
+    </div>
+    <div class="app-body">
+      <div class="duo-card blue" style="flex-direction:row; align-items:center; gap:12px;">
+        ${owlSvg('glasses', 68)}
+        <div>
+          <div class="lbl-xs">Konsep Inti • Simple Present Tense</div>
+          <div style="font-size:15px; font-weight:900; color:#0B557A;">Subjek + Verb 1 (+ s/es)</div>
+          <div style="font-size:11.5px; font-weight:700; margin-top:2px;">Dipakai untuk fakta umum &amp; kebiasaan sehari-hari.</div>
+        </div>
+      </div>
+
+      <div class="duo-card">
+        <div class="lbl-xs" style="color:#777;">Aturan Perubahan Kata Kerja</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div style="background:#F0FCE4; border:2px solid #BCEF8E; border-radius:12px; padding:9px;">
+            <div style="font-size:11px; font-weight:900; color:#3D8B00;">I / You / We / They</div>
+            <div style="font-size:12.5px; font-weight:800; margin-top:3px;">Verb 1 Dasar</div>
+            <div style="font-size:11.5px; color:#4B5563; margin-top:2px;"><i>They <b>read</b></i></div>
+          </div>
+          <div style="background:#DDF4FF; border:2px solid #99DEFF; border-radius:12px; padding:9px;">
+            <div style="font-size:11px; font-weight:900; color:#1485BD;">He / She / It</div>
+            <div style="font-size:12.5px; font-weight:800; margin-top:3px;">Verb 1 + <b>s / es</b></div>
+            <div style="font-size:11.5px; color:#4B5563; margin-top:2px;"><i>She <b>reads</b></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="duo-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="lbl-xs" style="color:#777;">Contoh Kalimat &amp; Audio</span>
+          <span class="stat-pill energy-ok" style="font-size:10.5px; padding:2px 8px;">● Audio siap</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 11px; background:#F8FAFC; border:2px solid var(--line); border-radius:14px;">
+          <div>
+            <div style="font-size:13px; font-weight:800;">"She reads a book every night."</div>
+            <div style="font-size:11.5px; color:var(--ink-muted); font-weight:600;">Dia membaca buku setiap malam.</div>
+          </div>
+          <button class="duo-btn blue sm" onclick="playFeedbackSound('normal', 'She reads a book every night.')">🔊 Putar</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 11px; background:#F8FAFC; border:2px solid var(--line); border-radius:14px;">
+          <div>
+            <div style="font-size:13px; font-weight:800;">"We study English together."</div>
+            <div style="font-size:11.5px; color:var(--ink-muted); font-weight:600;">Kami belajar bahasa Inggris bersama.</div>
+          </div>
+          <button class="duo-btn blue sm" onclick="playFeedbackSound('normal', 'We study English together.')">🔊 Putar</button>
+        </div>
+      </div>
+
+      <div class="duo-card yellow">
+        <div class="lbl-xs">💡 Tips Anti-Keliru</div>
+        <div style="font-size:12.5px; font-weight:700;">Jangan lupa akhiran <b>-s/-es</b> pada subjek tunggal (<i>He goes</i>, bukan <i>He go</i>).</div>
+      </div>
+
+      <div style="margin-top:auto; padding-top:4px;">
+        ${fromExercise
+          ? `<button class="duo-btn blue" onclick="goScreen(3)">← Kembali ke Soal ${state.qIndex + 1}/5 (Progres Aman)</button>`
+          : `<button class="duo-btn green" onclick="startLesson()">✓ Saya Paham — Mulai Latihan</button>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// SCREEN 3: LAYAR LATIHAN SOAL INTERAKTIF + BOTTOM FEEDBACK DRAWER
+// =========================================================================
+function renderScreen3() {
+  const q = getActiveQuestion();
+  const pct = Math.round(((state.qIndex + 1) / MAIN_QUESTIONS.length) * 100);
+  const isListening = q.type === 'listening';
+
+  let audioBlock = '';
+  if (isListening && !state.audioErrorMode) {
+    audioBlock = `
+      <div class="duo-card blue" style="align-items:center; text-align:center;">
+        <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+          <span class="stat-pill energy-ok" style="font-size:10.5px; padding:2px 8px;">● Audio siap diputar</span>
+          <span style="font-size:11px; font-weight:800;">0:03</span>
+        </div>
+        <div style="display:flex; gap:10px; width:100%; align-items:center;">
+          <button class="duo-btn blue" style="flex:1.5;" onclick="playFeedbackSound('normal', '${q.audioSentence}')">🔊 Putar Audio</button>
+          <button class="duo-btn white sm" style="flex:0.9; padding:12px 10px;" onclick="playFeedbackSound('slow', '${q.audioSentence}')">🐢 Lambat</button>
+        </div>
+        <div class="waveform ${state.audioPlaying ? 'playing' : ''}">
+          <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+        </div>
+      </div>
+    `;
+  } else if (isListening && state.audioErrorMode) {
+    audioBlock = `
+      <div class="duo-card yellow">
+        <div style="font-size:13.5px; font-weight:900;">⚠ Audio Tidak Dapat Diputar</div>
+        <div style="font-size:12px; font-weight:700; line-height:1.4;">
+          Berkas audio gagal dimuat atau speaker bermasalah. <b>Kuota energi kamu tetap utuh (${state.battery}/${state.maxBattery}).</b>
+        </div>
+        <button class="duo-btn white sm" style="width:100%;" onclick="retryAudioLoad()">↻ Coba Muat Ulang Audio</button>
+        <button class="duo-btn blue sm" style="width:100%;" onclick="swapToTextQuestion()">⇄ Ganti ke Soal Teks (Tanpa Potong Energi)</button>
+      </div>
+    `;
+  }
+
+  let drawerHtml = '';
+  if (state.answerStatus === 'correct') {
+    drawerHtml = `
+      <div class="feedback-drawer ok">
+        <div style="font-size:15px; font-weight:900;">✓ Luar biasa! Jawaban Benar</div>
+        <div style="background:#FFFFFF; border-radius:12px; padding:9px 11px; font-size:12px; font-weight:700; color:#2D6A00; border:1.5px solid #A5EC78;">
+          ${q.explanation}
+        </div>
+        <button class="duo-btn green" onclick="nextExerciseStep()">${state.qIndex === MAIN_QUESTIONS.length - 1 ? 'Lihat Ringkasan Hasil →' : 'Lanjut'}</button>
+      </div>
+    `;
+  } else if (state.answerStatus === 'wrong') {
+    drawerHtml = `
+      <div class="feedback-drawer err">
+        <div style="font-size:15px; font-weight:900;">✕ Kurang tepat (-1 Energi)</div>
+        <div style="background:#FFFFFF; border-radius:12px; padding:9px 11px; font-size:12px; font-weight:700; color:#7F1D1D; border:1.5px solid #FFB3B5; line-height:1.4;">
+          <b>Penjelasan Tata Bahasa:</b> ${q.explanation}
+        </div>
+        ${state.battery === 0 ? `<div style="font-size:11.5px; font-weight:800;">⚡ Kuota energi habis (0/5). Progres Soal ${state.qIndex + 1}/5 tersimpan aman!</div>` : ''}
+        ${state.battery === 0
+          ? `<button class="duo-btn red" onclick="nextExerciseStep()">⚡ Pulihkan Energi Sekarang (0/5)</button>`
+          : `<button class="duo-btn red" onclick="nextExerciseStep()">Mengerti, Lanjut</button>`
+        }
+      </div>
+    `;
+  } else {
+    drawerHtml = `
+      <div class="feedback-drawer ${state.answerStatus === 'validation' ? 'warn' : 'neutral'}">
+        ${state.answerStatus === 'validation' ? `<div style="font-size:12px; font-weight:800;">⚠ Pilih salah satu opsi jawaban terlebih dahulu!</div>` : ''}
+        <button class="duo-btn green" onclick="checkExerciseAnswer()">Periksa Jawaban</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="phone-status"><span>09:44</span><span>Wi-Fi • 86%</span></div>
+    <div class="app-header" style="gap:8px; border-bottom:none;">
+      <button class="stat-pill" style="padding:4px 7px; font-size:15px;" onclick="goScreen(1)" title="Keluar ke Beranda">✕</button>
+      <div class="duo-progress"><div class="duo-progress-fill" style="width:${pct}%;"></div></div>
+      <button class="stat-pill blue" style="font-size:11px; padding:4px 8px;" onclick="openGrammar(3)">? Tata Bahasa</button>
+      <span class="stat-pill ${state.battery === 0 ? 'energy-zero' : state.battery === 1 ? 'energy-low' : 'energy-ok'}" style="cursor:default; padding:4px 8px;">
+        ${energySvg(15, state.battery === 0 ? '#EA2B2B' : '#FF9600')} ${state.battery}/${state.maxBattery}
+      </span>
+    </div>
+    <div class="app-body">
+      <div class="lbl-xs" style="color:var(--ink-muted);">Soal ${state.qIndex + 1} dari ${MAIN_QUESTIONS.length} • ${q.label}</div>
+      <div class="h-title" style="font-size:17px;">${q.prompt}</div>
+      ${audioBlock}
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        ${q.options.map((opt, idx) => {
+          let cls = 'opt-card';
+          if (state.answerStatus === 'correct' || state.answerStatus === 'wrong') {
+            if (idx === q.correctIndex) cls += ' correct';
+            else if (idx === state.selectedOpt) cls += ' wrong';
+          } else if (idx === state.selectedOpt) {
+            cls += ' selected';
+          }
+          return `<button class="${cls}" onclick="selectExerciseOption(${idx})"><span class="opt-num">${idx + 1}</span><span>${opt}</span></button>`;
+        }).join('')}
+      </div>
+      ${isListening && !state.audioErrorMode && state.answerStatus !== 'correct' && state.answerStatus !== 'wrong'
+        ? `<button class="duo-btn ghost" onclick="triggerAudioError()">⚠ Audio bermasalah? Ganti soal (tanpa potong energi)</button>`
+        : ''
+      }
+    </div>
+    ${drawerHtml}
+  `;
+}
+
+// =========================================================================
+// SCREEN 4: PEMULIHAN ENERGI INSTAN (PRACTICE TO REFILL)
+// =========================================================================
+function renderScreen4() {
+  const resumeNum = (state.resumeFromRefillIndex ?? 0) + 1;
+
+  if (state.refillPhase === 'empty') {
+    return `
+      <div class="phone-status"><span>09:46</span><span>Wi-Fi • 86%</span></div>
+      <div class="app-header">
+        <span class="h-title" style="font-size:15px;">Energi Belajar Habis</span>
+        <span class="stat-pill energy-zero" style="cursor:default;">${energySvg(15, '#EA2B2B')} 0/${state.maxBattery}</span>
+      </div>
+      <div class="app-body">
+        <div class="duo-card red" style="align-items:center; text-align:center; padding:16px 14px;">
+          ${owlSvg('sad', 78)}
+          <div class="h-title" style="color:#991B1B;">Kuota Energi Kamu 0/5</div>
+          <div style="font-size:12.5px; font-weight:700; line-height:1.4;">
+            Tenang! <b>Progres Soal ${resumeNum}/5 tersimpan aman.</b> Pulihkan energi gratis sekarang tanpa perlu menunggu berjam-jam.
+          </div>
+          <div style="background:#FFFFFF; border:1.5px solid #FFB3B5; border-radius:10px; padding:7px 11px; font-size:11.5px; font-weight:800; width:100%;">
+            ⏱ Regenerasi otomatis 1 energi dalam: <span id="liveTimerText">${formatHMS(state.regenSeconds)}</span>
+          </div>
+        </div>
+
+        <div class="duo-card" style="gap:9px;">
+          <div class="lbl-xs" style="color:#777;">Pilihan Lanjut Belajar (Adil &amp; Sejajar)</div>
+          <button class="duo-btn green" onclick="startRefillQuiz()">⚡ Latihan Pulihkan Energi (+2)</button>
+          <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700; text-align:center;">
+            Selesaikan 3 soal ulasan singkat untuk langsung lanjut ke Soal ${resumeNum}/5.
+          </div>
+          <button class="duo-btn white" onclick="state.activeModal='super'; render();">★ Info Super Duolingo (Opsional)</button>
+          <button class="duo-btn ghost" onclick="goScreen(1)">← Kembali ke Beranda</button>
+        </div>
+
+        <div class="free-pill" style="margin-top:auto;"><span>✓ Tanpa tagihan tersembunyi • Tetap gratis</span></div>
+      </div>
+    `;
+  }
+
+  if (state.refillPhase === 'quiz') {
+    const rq = REFILL_QUESTIONS[state.refillIndex];
+    const pct = Math.round(((state.refillIndex + 1) / REFILL_QUESTIONS.length) * 100);
+    return `
+      <div class="phone-status"><span>09:47</span><span>Wi-Fi • 86%</span></div>
+      <div class="app-header" style="gap:8px; border-bottom:none;">
+        <span style="font-size:13px; font-weight:900; color:var(--duo-green-ink);">⚡ Pemulihan Energi</span>
+        <div class="duo-progress"><div class="duo-progress-fill" style="width:${pct}%;"></div></div>
+        <span class="stat-pill energy-ok" style="cursor:default;">${state.refillIndex + 1}/3</span>
+      </div>
+      <div class="app-body">
+        <div class="lbl-xs" style="color:var(--ink-muted);">Kuis Kilat Ulasan (${state.refillIndex + 1} dari 3)</div>
+        <div class="h-title" style="font-size:17px;">${rq.prompt}</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          ${rq.options.map((opt, idx) => {
+            let cls = 'opt-card';
+            if (state.refillFeedback) {
+              if (idx === rq.correctIndex) cls += ' correct';
+              else if (idx === state.refillSelected) cls += ' wrong';
+            } else if (idx === state.refillSelected) {
+              cls += ' selected';
+            }
+            return `<button class="${cls}" onclick="selectRefillOpt(${idx})"><span class="opt-num">${idx + 1}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="feedback-drawer ${state.refillFeedback === 'ok' ? 'ok' : state.refillFeedback === 'fix' ? 'warn' : 'neutral'}">
+        ${state.refillFeedback === 'ok' ? `<div style="font-size:14px; font-weight:900;">✓ Tepat sekali!</div>` : ''}
+        ${state.refillFeedback === 'fix' ? `<div style="font-size:12.5px; font-weight:800;">Jawaban benar: "${rq.options[rq.correctIndex]}". Di kuis pemulihan energi tidak dikurangi!</div>` : ''}
+        ${state.refillFeedback
+          ? `<button class="duo-btn green" onclick="nextRefillStep()">${state.refillIndex === 2 ? 'Klaim +2 Energi ⚡' : 'Lanjut'}</button>`
+          : `<button class="duo-btn green" onclick="checkRefillAnswer()">Periksa</button>`
+        }
+      </div>
+    `;
+  }
+
+  return `
+    <div class="phone-status"><span>09:48</span><span>Wi-Fi • 86%</span></div>
+    <div class="app-header">
+      <span class="h-title" style="font-size:15px;">Energi Pulih!</span>
+      <span class="stat-pill energy-ok" style="cursor:default;">${energySvg(15, '#58CC02')} ${state.battery}/${state.maxBattery}</span>
+    </div>
+    <div class="app-body">
+      <div class="duo-card green" style="align-items:center; text-align:center; padding:22px 14px; gap:10px;">
+        ${owlSvg('happy', 84)}
+        <div class="h-title" style="color:var(--duo-green-ink); font-size:18px;">+2 Energi Berhasil Terisi!</div>
+        <span class="stat-pill energy-ok" style="cursor:default;">Status Baru: ⚡ ${state.battery}/${state.maxBattery} Energi</span>
+        <div style="font-size:12.5px; font-weight:700; line-height:1.45;">
+          Momentum belajar tetap terjaga tanpa menunggu berjam-jam. Kamu siap melanjutkan sesi dari titik terakhir!
+        </div>
+      </div>
+      <div class="duo-card dashed">
+        <div class="lbl-xs" style="color:#777;">Konteks Sesi Tersimpan</div>
+        <div style="font-size:12.5px; font-weight:700;">Unit 4 • Pelajaran 2 • Melanjutkan tepat ke <b>Soal ${resumeNum} dari 5</b>.</div>
+      </div>
+      <div style="margin-top:auto;">
+        <button class="duo-btn green" onclick="resumeLessonAfterRefill()">▶ Lanjutkan Soal ${resumeNum}/5</button>
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// SCREEN 5: RINGKASAN HASIL BELAJAR (RESULT SCREEN)
+// =========================================================================
+function renderScreen5() {
+  const accuracy = state.totalAttempts > 0
+    ? Math.max(60, Math.round((state.correctCount / state.totalAttempts) * 100))
+    : 100;
+
+  return `
+    <div class="phone-status"><span>09:50</span><span>Wi-Fi • 86%</span></div>
+    <div class="app-header">
+      <span class="h-title" style="font-size:15px;">Pelajaran Selesai!</span>
+      <span class="stat-pill energy-ok" style="cursor:default;">5/5 Tuntas ✓</span>
+    </div>
+    <div class="app-body">
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; padding:4px 0;">
+        ${owlSvg('happy', 78)}
+        <div class="h-title" style="color:var(--duo-green-ink); font-size:19px;">Pelajaran Unit 4 Tuntas!</div>
+        <div class="h-sub">Selamat! Kamu berhasil menyelesaikan seluruh latihan mandiri.</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+        <div class="stat-box" style="border-color:var(--duo-yellow);">
+          <div class="stat-box-head" style="background:var(--duo-yellow); color:#78350F;">Total XP</div>
+          <div class="stat-box-val" style="color:#B45309;">+${state.xpEarned || 25}</div>
+        </div>
+        <div class="stat-box" style="border-color:var(--duo-green);">
+          <div class="stat-box-head" style="background:var(--duo-green);">Akurasi</div>
+          <div class="stat-box-val" style="color:var(--duo-green-ink);">${accuracy}%</div>
+        </div>
+        <div class="stat-box" style="border-color:${state.streakPaused ? 'var(--duo-blue)' : 'var(--duo-orange)'};">
+          <div class="stat-box-head" style="background:${state.streakPaused ? 'var(--duo-blue)' : 'var(--duo-orange)'};">Streak</div>
+          <div class="stat-box-val" style="color:${state.streakPaused ? 'var(--duo-blue-ink)' : '#EA7C00'};">${state.streakDays} Hari</div>
+        </div>
+      </div>
+
+      <div class="duo-card">
+        <div class="lbl-xs" style="color:#777;">Ringkasan Pola Tata Bahasa</div>
+        <div style="font-size:12px; font-weight:700; line-height:1.45;">
+          • <b>He/She/It + Verb-s/es</b> (<i>She drinks, He goes</i>)<br/>
+          • ${state.mistakes.length} catatan kesalahan tersimpan di Bank Catatan.
+        </div>
+      </div>
+
+      ${!state.promoDismissed
+        ? `<div class="duo-card super" style="gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.06em; background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:999px;">Info Opsional (Maks. 1× Akhir Sesi)</span>
+              <button style="background:#FFFFFF; color:#4C1D95; border:none; border-radius:8px; padding:3px 9px; font-size:11px; font-weight:900; cursor:pointer; font-family:inherit;" onclick="state.promoDismissed=true; render(); showToast('Penawaran ditutup. Akun gratis tetap aktif.');">✕ Tutup</button>
+            </div>
+            <div style="font-size:13.5px; font-weight:900;">Super Duolingo: Energi Tanpa Batas</div>
+            <div style="font-size:11.5px; opacity:0.92; font-weight:600;">Opsional sepenuhnya. Tidak ada biaya otomatis — akun gratis tetap aktif penuh.</div>
+          </div>`
+        : `<div class="duo-card" style="padding:9px 12px; background:#F8FAFC;"><span style="font-size:11.5px; color:#64748B; font-weight:700;">✓ Penawaran opsional telah ditutup dengan aman.</span></div>`
+      }
+
+      <div class="free-pill"><span>✓ Akun Gratis Aktif — Tanpa Biaya</span></div>
+
+      <div style="margin-top:auto; display:flex; flex-direction:column; gap:8px;">
+        <button class="duo-btn blue" onclick="goScreen(6)">🛡 Atur Mode Jeda Sakit (Streak Pause)</button>
+        <button class="duo-btn green" onclick="state.homeTab='home'; goScreen(1);">🏠 Kembali ke Beranda</button>
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// SCREEN 6: MODE JEDA DARURAT / SAKIT (STREAK PAUSE)
+// =========================================================================
+function renderScreen6() {
+  const targetDay = 23 + state.pauseDays;
+  return `
+    <div class="phone-status"><span>09:52</span><span>Wi-Fi • 86%</span></div>
+    <div class="app-header">
+      <button class="duo-btn white sm" onclick="goScreen(1)">← Kembali</button>
+      <span style="font-size:14px; font-weight:900;">Perlindungan Streak</span>
+      ${renderStreakPill()}
+    </div>
+    <div class="app-body">
+      ${state.streakPaused
+        ? `
+          <div class="duo-card blue" style="align-items:center; text-align:center; padding:20px 14px; gap:10px;">
+            ${owlSvg('shield', 84)}
+            <div class="h-title" style="color:var(--duo-blue-ink); font-size:18px;">Streak Terjaga — Mode Jeda Aktif</div>
+            <div style="font-size:12.5px; font-weight:700; line-height:1.45;">
+              Istirahatlah dengan tenang. Rekor <b>${state.streakDays} Hari</b> aman terlindungi selama <b>${state.pauseDays} hari</b> (hingga ${targetDay} Nov 2026).
+            </div>
+            <span class="stat-pill shield" style="cursor:default;">Status Ikon: 🔥 → 🛡 Terjaga (Menenangkan)</span>
+          </div>
+          <div class="duo-card">
+            <div class="lbl-xs" style="color:#777;">Ringkasan Perlindungan</div>
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>Rekor Saat Ini:</span><b>${state.streakDays} Hari (Aman)</b></div>
+            <div style="height:1px; background:var(--line);"></div>
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>Alasan:</span><b>${state.pauseReason}</b></div>
+            <div style="height:1px; background:var(--line);"></div>
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;"><span>Notifikasi Harian:</span><b>Dijeda otomatis</b></div>
+          </div>
+          <div style="margin-top:auto; display:flex; flex-direction:column; gap:8px;">
+            <button class="duo-btn green" onclick="state.homeTab='home'; goScreen(1);">🏠 Kembali ke Beranda (Lihat Status)</button>
+            <button class="duo-btn ghost" onclick="deactivateSickMode()">Saya Sudah Sehat — Akhiri Mode Jeda</button>
+          </div>
+        `
+        : `
+          <div class="duo-card blue" style="flex-direction:row; align-items:center; gap:12px;">
+            ${owlSvg('shield', 68)}
+            <div>
+              <div style="font-size:14.5px; font-weight:900; color:var(--duo-blue-ink);">Mode Jeda Darurat / Sakit</div>
+              <div style="font-size:12px; font-weight:700; line-height:1.4; margin-top:2px;">
+                Sedang sakit atau darurat? Lindungi rekor <b>${state.streakDays} Hari</b> tanpa tekanan belajar paksa.
+              </div>
+            </div>
+          </div>
+
+          <div class="duo-card">
+            <div class="lbl-xs" style="color:#777;">Pilih Durasi Perlindungan (Maks. 3 Hari)</div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+              ${[1, 2, 3].map(d => `
+                <button class="duo-btn sm ${state.pauseDays === d ? 'blue' : 'white'}" style="width:100%;" onclick="state.pauseDays=${d}; render();">
+                  ${state.pauseDays === d ? '✓ ' : ''}${d} Hari
+                </button>
+              `).join('')}
+            </div>
+            <div style="font-size:11.5px; color:var(--ink-muted); font-weight:700;">Rekor streak dibekukan hingga <b>${targetDay} Nov 2026</b> tanpa mereset angka hari.</div>
+          </div>
+
+          <div class="duo-card">
+            <div class="lbl-xs" style="color:#777;">Alasan Kondisi (Opsional)</div>
+            ${[
+              'Sedang sakit / pemulihan kesehatan',
+              'Ujian / tugas mendadak',
+              'Urusan keluarga / darurat lainnya'
+            ].map((r, i) => `
+              <button class="opt-card ${state.pauseReason === r ? 'selected' : ''}" style="padding:10px 12px; font-size:12.5px;" onclick="state.pauseReason='${r}'; render();">
+                <span class="opt-num">${i + 1}</span><span>${r}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div style="margin-top:auto;">
+            <button class="duo-btn blue" onclick="activateSickMode()">🛡 Aktifkan Mode Jeda (${state.pauseDays} Hari)</button>
+          </div>
+        `
+      }
+    </div>
+    ${renderBottomNav('pause')}
+  `;
+}
+
+function renderModal() {
+  if (!state.activeModal) return '';
+  if (state.activeModal === 'battery') {
+    return `
+      <div class="modal-backdrop" onclick="state.activeModal=null; render();">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="h-title">Informasi Energi Belajar</span>
+            <button class="duo-btn white sm" onclick="state.activeModal=null; render();">✕</button>
+          </div>
+          <div class="h-sub">
+            Kuota saat ini: <b>${state.battery}/${state.maxBattery} Energi</b>.<br/>
+            Regenerasi otomatis berikutnya dalam <b id="liveTimerModal">${formatHMS(state.regenSeconds)}</b>.
+          </div>
+          <button class="duo-btn green" onclick="state.activeModal=null; startRefillQuiz(); state.screen=4; render();">
+            ⚡ Isi Ulang Instan via Kuis (+2 Energi)
+          </button>
+        </div>
+      </div>
+    `;
+  }
+  if (state.activeModal === 'super') {
+    return `
+      <div class="modal-backdrop" onclick="state.activeModal=null; render();">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="h-title">Info Super Duolingo (Opsional)</span>
+            <button class="duo-btn white sm" onclick="state.activeModal=null; render();">✕ Tutup</button>
+          </div>
+          <div class="h-sub">
+            Paket berbayar memberi energi tanpa batas. Namun kamu tetap dapat belajar penuh secara gratis lewat fitur <b>Latihan Pulihkan Energi</b> tanpa biaya apa pun.
+          </div>
+          <button class="duo-btn green" onclick="state.activeModal=null; startRefillQuiz();">⚡ Pilih Latihan Gratis Pulihkan Energi</button>
+        </div>
+      </div>
+    `;
+  }
+  if (state.activeModal === 'cacheCleared') {
+    return `
+      <div class="modal-backdrop" onclick="state.activeModal=null; render();">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+          <div class="h-title" style="color:var(--duo-green-ink);">✓ Cache Lokal Dibersihkan</div>
+          <div class="h-sub">Penyimpanan sementara diringankan menjadi <b>4 MB / 100 MB</b>. Progres belajar dan riwayat streak kamu tetap aman.</div>
+          <button class="duo-btn green" onclick="state.activeModal=null; render();">Selesai</button>
+        </div>
+      </div>
+    `;
+  }
+  return '';
+}
+
+function renderPresenter() {
+  const steps = [
+    { id: 1, label: 'Start (S1)' },
+    { id: 2, label: 'Action (S2)' },
+    { id: 3, label: 'Task (S3)' },
+    { id: 4, label: 'Recovery (S4)' },
+    { id: 5, label: 'Result (S5)' }
+  ];
+  document.getElementById('flowBreadcrumb').innerHTML =
+    steps.map((st, idx) =>
+      `<button class="bc-step ${state.screen === st.id ? 'active' : ''}" onclick="goScreen(${st.id})">${st.label}</button>` +
+      (idx < steps.length - 1 ? `<span class="bc-arrow">→</span>` : '')
+    ).join('') +
+    `<span class="bc-arrow">&nbsp;|&nbsp;</span><button class="bc-step support ${state.screen === 6 ? 'active' : ''}" onclick="goScreen(6)">Support: Jeda Sakit (S6)</button>`;
+
+  const jumps = [
+    { id: 1, label: 'S1 • Beranda Duolingo' },
+    { id: 2, label: 'S2 • Catatan Tata Bahasa' },
+    { id: 3, label: 'S3 • Latihan & Error State' },
+    { id: 4, label: 'S4 • Pulihkan Energi (0/5)' },
+    { id: 5, label: 'S5 • Ringkasan Hasil' },
+    { id: 6, label: 'S6 • Mode Jeda Sakit' }
+  ];
+  document.getElementById('quickJumpGrid').innerHTML = jumps.map(j =>
+    `<button class="p-btn ${state.screen === j.id ? 'active' : ''}" onclick="goScreen(${j.id})">${j.label}</button>`
+  ).join('');
+
+  const info = SCREEN_UX_INFO[state.screen];
+  document.getElementById('phoneSubCaption').textContent = `Layar Aktif: ${info.name}`;
+  document.getElementById('uxContextCard').innerHTML = `
+    <div class="p-title"><span>Konteks UX Layar Aktif</span></div>
+    <div style="font-size:14px; font-weight:900; color:#1E293B;">${info.name}</div>
+    <div class="tag-row">${info.uxTags.map(t => `<span class="ux-tag">${t}</span>`).join('')}</div>
+    <div style="font-size:12.5px; color:#475569; line-height:1.45; font-weight:600;">${info.desc}</div>
+    <div style="height:1px; background:#E2E8F0;"></div>
+    <div style="font-size:11px; font-weight:800; color:#64748B;">Item Wireframe Checklist Terpenuhi:</div>
+    <div class="tag-row">${info.checks.map(c => `<span class="chk-tag">☑ ${c}</span>`).join('')}</div>
+  `;
+}
+
+function render() {
+  const frame = document.getElementById('phoneFrame');
+  let screenHtml = '';
+  if (state.screen === 1) screenHtml = renderScreen1();
+  else if (state.screen === 2) screenHtml = renderScreen2();
+  else if (state.screen === 3) screenHtml = renderScreen3();
+  else if (state.screen === 4) screenHtml = renderScreen4();
+  else if (state.screen === 5) screenHtml = renderScreen5();
+  else if (state.screen === 6) screenHtml = renderScreen6();
+
+  const toastHtml = state.toastMsg
+    ? `<div style="position:absolute; top:38px; left:14px; right:14px; background:#1E293B; color:#FFFFFF; padding:10px 13px; border-radius:14px; font-size:12px; font-weight:800; text-align:center; z-index:40; box-shadow:0 8px 20px rgba(0,0,0,0.25);">${state.toastMsg}</div>`
+    : '';
+
+  frame.innerHTML = screenHtml + renderModal() + toastHtml;
+  renderPresenter();
+}
+
+function renderShowcaseMode(key) {
+  document.body.classList.add('showcase-mode');
+  const configs = {
+    s1: {
+      title: 'Tampilan Aplikasi — Screen 1: Beranda Jalur Belajar Duolingo & Tab Catatan (Empty State)',
+      badge: 'Prototipe High-Fidelity • UX-02, UX-03, UX-04, UX-05',
+      frames: [
+        { cap: 'Screen 1A — Beranda Jalur Belajar Duolingo', setup: () => { state = createInitialState(); state.screen = 1; state.homeTab = 'home'; }, html: () => renderScreen1() },
+        { cap: 'Screen 1B — Tab Catatan (Empty State)', setup: () => { state = createInitialState(); state.screen = 1; state.homeTab = 'notes'; state.mistakes = []; }, html: () => renderScreen1() }
+      ]
+    },
+    s2: {
+      title: 'Tampilan Aplikasi — Screen 2: Kartu Catatan Tata Bahasa (Pre-Lesson & In-Session)',
+      badge: 'Prototipe High-Fidelity • UX-02, UX-05',
+      frames: [
+        { cap: 'Screen 2A — Dibuka dari Beranda (Pra-Sesi)', setup: () => { state = createInitialState(); state.screen = 2; state.grammarOrigin = 1; }, html: () => renderScreen2() },
+        { cap: 'Screen 2B — Dibuka via "? Tata Bahasa" (Dalam Soal 3/5)', setup: () => { state = createInitialState(); state.screen = 2; state.grammarOrigin = 3; state.qIndex = 2; }, html: () => renderScreen2() }
+      ]
+    },
+    s3: {
+      title: 'Tampilan Aplikasi — Screen 3: Latihan Soal Interaktif, Koreksi Salah, & Mitigasi Audio',
+      badge: 'Prototipe High-Fidelity • UX-02, UX-05',
+      frames: [
+        { cap: 'Screen 3A — Soal Listening Aktif (2/5)', setup: () => { state = createInitialState(); state.screen = 3; state.qIndex = 1; }, html: () => renderScreen3() },
+        { cap: 'Screen 3B — Error State: Jawaban Salah + Koreksi 2 Kalimat', setup: () => { state = createInitialState(); state.screen = 3; state.qIndex = 2; state.selectedOpt = 0; state.answerStatus = 'wrong'; state.battery = 0; }, html: () => renderScreen3() },
+        { cap: 'Screen 3C — Error State: Audio Bermasalah (Tanpa Penalti)', setup: () => { state = createInitialState(); state.screen = 3; state.qIndex = 1; state.audioErrorMode = true; }, html: () => renderScreen3() }
+      ]
+    },
+    s4: {
+      title: 'Tampilan Aplikasi — Screen 4: Pemulihan Energi Instan (Practice to Refill)',
+      badge: 'Prototipe High-Fidelity • UX-01 (Moment of Truth)',
+      frames: [
+        { cap: 'Screen 4A — Energi Habis 0/5 (Opsi Sejajar)', setup: () => { state = createInitialState(); state.screen = 4; state.battery = 0; state.resumeFromRefillIndex = 2; state.refillPhase = 'empty'; }, html: () => renderScreen4() },
+        { cap: 'Screen 4B — Energi Pulih +2 (Siap Lanjut Soal 3/5)', setup: () => { state = createInitialState(); state.screen = 4; state.battery = 2; state.resumeFromRefillIndex = 2; state.refillPhase = 'done'; }, html: () => renderScreen4() }
+      ]
+    },
+    s5: {
+      title: 'Tampilan Aplikasi — Screen 5: Ringkasan Hasil Belajar & Penawaran Non-Intrusif',
+      badge: 'Prototipe High-Fidelity • UX-04, UX-03',
+      frames: [
+        { cap: 'Screen 5A — Ringkasan Hasil + Kartu Super (Tombol ✕ Jelas)', setup: () => { state = createInitialState(); state.screen = 5; state.xpEarned = 25; state.correctCount = 4; state.totalAttempts = 5; state.streakDays = 125; state.mistakes = [{ prompt: 'x' }]; state.promoDismissed = false; }, html: () => renderScreen5() },
+        { cap: 'Screen 5B — Setelah Kartu Promosi Ditutup (Tenang)', setup: () => { state = createInitialState(); state.screen = 5; state.xpEarned = 25; state.correctCount = 4; state.totalAttempts = 5; state.streakDays = 125; state.mistakes = [{ prompt: 'x' }]; state.promoDismissed = true; }, html: () => renderScreen5() }
+      ]
+    },
+    s6: {
+      title: 'Tampilan Aplikasi — Screen 6: Mode Jeda Darurat / Sakit (Streak Pause)',
+      badge: 'Prototipe High-Fidelity • UX-03',
+      frames: [
+        { cap: 'Screen 6A — Pengaturan Durasi Mode Jeda Sakit', setup: () => { state = createInitialState(); state.screen = 6; state.streakDays = 125; state.streakPaused = false; }, html: () => renderScreen6() },
+        { cap: 'Screen 6B — Feedback State: Streak Terjaga (Perisai Biru)', setup: () => { state = createInitialState(); state.screen = 6; state.streakDays = 125; state.streakPaused = true; }, html: () => renderScreen6() }
+      ]
+    }
+  };
+  const cfg = configs[key] || configs.s1;
+  const colsHtml = cfg.frames.map(f => {
+    f.setup();
+    return `<div class="showcase-col"><div class="showcase-cap">${f.cap}</div><div class="phone">${f.html()}</div></div>`;
+  }).join('');
+  const wrap = document.createElement('div');
+  wrap.className = 'showcase-canvas';
+  wrap.innerHTML = `
+    <div class="showcase-head">
+      <div>
+        <div class="showcase-kicker">Worksheet 12 • Foto Tampilan Aplikasi (Prototipe Interaktif Duolingo UX)</div>
+        <div class="showcase-title">${cfg.title}</div>
+      </div>
+      <span class="showcase-pill">${cfg.badge}</span>
+    </div>
+    <div class="showcase-grid">${colsHtml}</div>
+  `;
+  document.body.appendChild(wrap);
+}
+
+const showcaseParam = new URLSearchParams(window.location.search).get('showcase');
+if (showcaseParam) {
+  renderShowcaseMode(showcaseParam);
+} else {
+  render();
+}
+</script>
+</body>
+</html>
