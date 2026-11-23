@@ -31,11 +31,12 @@ Repositori bukti pendukung pengerjaan praktikum Mata Kuliah **Rekayasa Interaksi
 
 ---
 
-## Daftar Berkas Utama
+## Daftar Berkas Utama (PRD + SKILL + Change Log)
 
 - **[PRD.md](./PRD.md)** & **[202310370311272_UdayAbdulRozaqWakid_PRD_DuolingoUX.docx](./202310370311272_UdayAbdulRozaqWakid_PRD_DuolingoUX.docx)** — Dokumen PRD lengkap (`v1.1`) sesuai acuan Worksheet 8 & integrasi Worksheet 12.
+- **[SKILL.md](./SKILL.md)** & **[.agents/skills/duolingo-ux-redesign/SKILL.md](./.agents/skills/duolingo-ux-redesign/SKILL.md)** — Paket *Antigravity Agent Skill* & panduan operasional (*UX Guardrails*, token desain Duolingo, alur build/verifikasi, serta [referensi checklist](./.agents/skills/duolingo-ux-redesign/references/ux_checklist.md)).
 - **[Worksheet12_WireframePrototype.md](./Worksheet12_WireframePrototype.md)** & **[202310370311272_UdayAbdulRozaqWakid_Worksheet12_WireframePrototype.docx](./202310370311272_UdayAbdulRozaqWakid_Worksheet12_WireframePrototype.docx)** — Laporan lengkap Worksheet 12 siap unggah ke Google Docs (memuat diagram alur, 7 wireframe, dan 6 foto tampilan aplikasi Screen 1–6).
-- **[CHANGELOG.md](./CHANGELOG.md)** — Catatan kronologis perkembangan dan revisi desain (`v1.0.0` → `v1.2.0`).
+- **[CHANGELOG.md](./CHANGELOG.md)** — Catatan kronologis perkembangan dan revisi desain (`v1.0.0` → `v1.3.0`).
 - **[prototype/index.html](./prototype/index.html)** — Prototipe web interaktif 6 layar bergaya UI Duolingo lengkap dengan *Panel Presenter* dan tombol simulasi cepat.
 - **[wireframes/](./wireframes)** — 7 gambar wireframe low/mid-fidelity beranotasi (`00` s.d. `06`).
 - **[prototype_screenshots/](./prototype_screenshots)** — 6 foto tangkapan layar antarmuka aplikasi high-fidelity (`app_01_screen1.png` s.d. `app_06_screen6.png`).

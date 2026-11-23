@@ -4,6 +4,15 @@ Catatan kronologis perubahan dokumen PRD, rancangan wireframe, dan prototipe int
 
 ---
 
+## [1.3.0] - 2026-11-23
+### Added
+- Berkas **SKILL** (`SKILL.md` di root repositori serta paket resmi Antigravity Workspace Skill di `.agents/skills/duolingo-ux-redesign/SKILL.md` dan `references/ux_checklist.md`) yang mendampingi `PRD.md` (`v1.1` tetap).
+
+### Changed
+- Pembaruan `README.md` untuk menonjolkan dokumentasi paket **PRD + SKILL + Change Log**.
+
+---
+
 ## [1.2.0] - 2026-11-23
 ### Added
 - Foto tampilan aplikasi high-fidelity bergaya Duolingo untuk seluruh 6 layar pada folder `prototype_screenshots/` (`app_01_screen1.png` s.d. `app_06_screen6.png`) dilengkapi mode `?showcase=s1..s6`.
