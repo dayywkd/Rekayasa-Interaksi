@@ -68,7 +68,7 @@ Aplikasi web responsif (tata letak 3 kolom desktop ala Duolingo Web dan tata let
    npm test
    npm run build
    ```
-3. **Secara Online (GitHub Pages):** Buka `https://dayywkd.github.io/Rekayasa-Interaksi/app/dist/`
+3. **Secara Online (GitHub Pages):** Buka `https://dayywkd.github.io/Rekayasa-Interaksi/` (otomatis mengarahkan ke `./app/dist/`) atau langsung ke `https://dayywkd.github.io/Rekayasa-Interaksi/app/dist/`.
 
 ---
 

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="refresh" content="0; url=./app/dist/" />
+    <title>DuoFree — Aplikasi Belajar Bahasa Inggris</title>
+    <style>
+      :root {
+        --duo-green: #58cc02;
+        --duo-green-lip: #58a700;
+        --duo-blue-ink: #1485bd;
+        --ink: #3c3c3c;
+        --muted: #777777;
+        --line: #e5e5e5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #ffffff;
+        color: var(--ink);
+        font-family: 'Nunito', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        border: 2px solid var(--line);
+        border-bottom: 4px solid var(--line);
+        border-radius: 20px;
+        padding: 28px 24px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 900;
+        color: var(--duo-green);
+      }
+      p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .btn {
+        display: inline-block;
+        padding: 13px 18px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      .btn-primary {
+        background: var(--duo-green);
+        color: #ffffff;
+        border-bottom: 4px solid var(--duo-green-lip);
+      }
+      .btn-secondary {
+        background: #ffffff;
+        color: var(--duo-blue-ink);
+        border: 2px solid var(--line);
+        border-bottom: 4px solid var(--line);
+      }
+    </style>
+    <script>
+      window.location.replace('./app/dist/');
+    </script>
+  </head>
+  <body>
+    <main class="card">
+      <h1>DuoFree</h1>
+      <p>Mengarahkan ke Aplikasi Web Belajar Bahasa Inggris (PRD v1.1)...</p>
+      <a class="btn btn-primary" href="./app/dist/">Buka Aplikasi Web DuoFree</a>
+      <a class="btn btn-secondary" href="./prototype/">Buka Prototipe Interaktif 6 Layar</a>
+    </main>
+  </body>
+</html>
