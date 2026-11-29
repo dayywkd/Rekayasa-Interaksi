@@ -36,14 +36,43 @@ Repositori bukti pendukung pengerjaan praktikum Mata Kuliah **Rekayasa Interaksi
 - **[PRD.md](./PRD.md)** & **[202310370311272_UdayAbdulRozaqWakid_PRD_DuolingoUX.docx](./202310370311272_UdayAbdulRozaqWakid_PRD_DuolingoUX.docx)** — Dokumen PRD lengkap (`v1.1`) sesuai acuan Worksheet 8 & integrasi Worksheet 12.
 - **[SKILL.md](./SKILL.md)** & **[.agents/skills/duolingo-ux-redesign/SKILL.md](./.agents/skills/duolingo-ux-redesign/SKILL.md)** — Paket *Antigravity Agent Skill* & panduan operasional (*UX Guardrails*, token desain Duolingo, alur build/verifikasi, serta [referensi checklist](./.agents/skills/duolingo-ux-redesign/references/ux_checklist.md)).
 - **[Worksheet12_WireframePrototype.md](./Worksheet12_WireframePrototype.md)** & **[202310370311272_UdayAbdulRozaqWakid_Worksheet12_WireframePrototype.docx](./202310370311272_UdayAbdulRozaqWakid_Worksheet12_WireframePrototype.docx)** — Laporan lengkap Worksheet 12 siap unggah ke Google Docs (memuat diagram alur, 7 wireframe, dan 6 foto tampilan aplikasi Screen 1–6).
-- **[CHANGELOG.md](./CHANGELOG.md)** — Catatan kronologis perkembangan dan revisi desain (`v1.0.0` → `v1.3.0`).
+- **[CHANGELOG.md](./CHANGELOG.md)** — Catatan kronologis perkembangan dan revisi desain (`v1.0.0` → `v2.0.0`).
+- **[app/](./app)** — **Aplikasi Web / PWA Penuh (`DuoFree`)** berbasis React + TypeScript + Vite yang mengimplementasikan seluruh spesifikasi `PRD.md` (`v1.1`) dengan persistensi `localStorage` dan siap dijalankan secara lokal maupun online.
 - **[prototype/index.html](./prototype/index.html)** — Prototipe web interaktif 6 layar bergaya UI Duolingo lengkap dengan *Panel Presenter* dan tombol simulasi cepat.
 - **[wireframes/](./wireframes)** — 7 gambar wireframe low/mid-fidelity beranotasi (`00` s.d. `06`).
 - **[prototype_screenshots/](./prototype_screenshots)** — 6 foto tangkapan layar antarmuka aplikasi high-fidelity (`app_01_screen1.png` s.d. `app_06_screen6.png`).
 
 ---
 
-## Cara Menjalankan Prototipe
+## Aplikasi Web / PWA (`app/`)
+
+Aplikasi web responsif (tata letak 3 kolom desktop ala Duolingo Web dan tata letak aplikasi seluler + dukungan PWA `manifest.webmanifest` & `sw.js`) yang dibangun langsung dari spesifikasi **PRD `v1.1`** (`UX-01` – `UX-05` & `US-01` – `US-05`):
+
+- **Alur Belajar & Kurikulum Multi-Unit:** 3 Unit Bahasa Inggris interaktif (Sapaan & Subjek Dasar, *Simple Present Tense*, Aktivitas Harian & Frekuensi) dengan pelacakan progres terpisah per pelajaran.
+- **UX-01 Pemulihan Energi Instan:** Kuota 5 energi dengan *countdown timer* regenerasi dan kuis kilat *Practice to Refill* (3 soal untuk `+2` energi, kembali ke nomor soal terakhir tanpa reset progres).
+- **UX-02 *Scaffolding* Tata Bahasa:** Halaman *Grammar Notes* terstruktur (dapat diakses dari kartu unit maupun tombol `? Tata Bahasa` saat latihan) serta koreksi otomatis ringkas maksimal 2 kalimat.
+- **UX-03 Mode Jeda Darurat / Sakit:** Perlindungan *streak* 1–3 hari yang mengubah indikator api menjadi perisai tenang (`Terjaga`).
+- **UX-04 Kebijakan Nol Pop-up Iklan:** Lencana `Akun Gratis Aktif — Tanpa Biaya`, bebas interupsi di beranda & tengah soal, serta promosi *Super Duolingo* maksimal 1× di layar ringkasan hasil dengan tombol `(✕)` langsung aktif.
+- **UX-05 Keandalan Audio & Manajemen Memori:** Audio Web Speech API + *fallback* Web Audio API, tombol `Audio bermasalah? Ganti soal` (tanpa potongan energi), pemeliharaan *Bank Catatan Kesalahan* dengan latihan ulang kesalahan, serta pembersihan *cache* lokal (`< 100 MB`).
+
+### Cara Menjalankan Aplikasi (`app/`)
+
+1. **Mode Pengembangan Lokal (Vite):**
+   ```bash
+   cd app
+   npm install
+   npm run dev
+   ```
+2. **Menjalankan Uji Penerimaan PRD & Build Produksi:**
+   ```bash
+   npm test
+   npm run build
+   ```
+3. **Secara Online (GitHub Pages):** Buka `https://dayywkd.github.io/Rekayasa-Interaksi/app/dist/`
+
+---
+
+## Cara Menjalankan Prototipe Statis
 
 1. **Secara Lokal:** Buka berkas `prototype/index.html` langsung di browser (mandiri tanpa instalasi atau koneksi internet).
 2. **Secara Online (GitHub Pages):** Aktifkan **Settings → Pages → Branch: `main` / `(root)`** pada repositori ini, lalu buka `https://dayywkd.github.io/Rekayasa-Interaksi/prototype/`.

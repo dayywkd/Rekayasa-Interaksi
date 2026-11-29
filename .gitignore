@@ -1,6 +1,9 @@
 ~$*.docx
+app/node_modules/
 scripts/_tmp_html/
 scripts/_edge_profile/
 scripts/_proto_preview.png
+scripts/_app_desktop.png
+scripts/_app_mobile.png
 .DS_Store
 Thumbs.db

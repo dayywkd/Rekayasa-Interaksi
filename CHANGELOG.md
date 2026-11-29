@@ -4,6 +4,18 @@ Catatan kronologis perubahan dokumen PRD, rancangan wireframe, dan prototipe int
 
 ---
 
+## [2.0.0] - 2026-11-29
+### Added
+- Aplikasi Web / PWA penuh pada folder `app/` menggunakan **React + TypeScript + Vite** (`app/src/`, `app/public/`, serta hasil build siap GitHub Pages di `app/dist/`) yang mengimplementasikan seluruh fitur PRD `v1.1` (`UX-01` – `UX-05` & `US-01` – `US-05`) dengan tetap mempertahankan versi `PRD.md` pada `v1.1`.
+- Persistensi status belajar di browser (`localStorage`), aset PWA (`manifest.webmanifest`, `icon.svg`, `sw.js`), modul suara Web Speech API + *fallback* Web Audio (`app/src/utils/audio.ts`), serta kurikula 3 unit belajar & Bank Catatan Kesalahan interaktif (`NotesBankScreen.tsx`).
+- Rangkaian 5 unit test penerimaan PRD menggunakan Vitest (`app/src/__tests__/prdAcceptance.test.ts`).
+
+### Changed
+- Pembaruan `.gitignore` untuk mengabaikan `app/node_modules/` serta menjaga `app/dist/` ikut tersimpan untuk GitHub Pages.
+- Pembaruan `README.md` dengan panduan instalasi, pengujian (`npm test`), build (`npm run build`), serta tautan aplikasi web `app/dist/`.
+
+---
+
 ## [1.3.0] - 2026-11-23
 ### Added
 - Berkas **SKILL** (`SKILL.md` di root repositori serta paket resmi Antigravity Workspace Skill di `.agents/skills/duolingo-ux-redesign/SKILL.md` dan `references/ux_checklist.md`) yang mendampingi `PRD.md` (`v1.1` tetap).
