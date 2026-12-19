@@ -113,4 +113,17 @@ describe('PRD v1.1 Acceptance Criteria (US-01 s.d. US-05)', () => {
     );
     expect(afterFourHours.battery).toBe(2);
   });
+
+  it('Worksheet 13 UX Fix: Bebas label internal PRD pada kurikulum dan token Word Bank Q4 teracak', () => {
+    for (const unit of CURRICULUM_UNITS) {
+      for (const lesson of unit.lessons) {
+        expect(lesson.subtitle).not.toMatch(/PRD|WS 12|UX-0|US-0/i);
+      }
+    }
+    const q4 = CURRICULUM_UNITS[1].lessons[1].questions[3];
+    expect(q4.type).toBe('wordbank');
+    if (q4.type === 'wordbank') {
+      expect(q4.tokens.slice(0, 5).join(' ')).not.toBe(q4.correctSentence);
+    }
+  });
 });

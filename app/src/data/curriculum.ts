@@ -68,7 +68,7 @@ export const CURRICULUM_UNITS: UnitItem[] = [
             label: 'Susun kalimat bahasa Inggris:',
             prompt: 'Terjemahkan: "Mereka adalah teman saya."',
             indonesianHint: 'Mereka adalah teman saya.',
-            tokens: ['They', 'are', 'my', 'friends', 'is', 'am'],
+            tokens: ['my', 'They', 'is', 'friends', 'are', 'am'],
             correctSentence: 'They are my friends',
             explanation: 'Subjek jamak "They" wajib memakai to be "are", bukan "is" atau "am". Kata "my friends" menunjukkan bentuk jamak.'
           }
@@ -192,7 +192,7 @@ export const CURRICULUM_UNITS: UnitItem[] = [
             label: 'Susun kalimat kebiasaan:',
             prompt: 'Terjemahkan: "Kami belajar di perpustakaan."',
             indonesianHint: 'Kami belajar di perpustakaan.',
-            tokens: ['We', 'study', 'in', 'the', 'library', 'studies'],
+            tokens: ['the', 'study', 'library', 'We', 'studies', 'in'],
             correctSentence: 'We study in the library',
             explanation: 'Subjek jamak "We" menggunakan kata kerja dasar "study", bukan "studies". Susunan frasa tempatnya adalah "in the library".'
           },
@@ -212,7 +212,7 @@ export const CURRICULUM_UNITS: UnitItem[] = [
         unitId: 'unit-2',
         order: 2,
         title: 'Aturan Subjek He / She / It',
-        subtitle: 'Latihan utama PRD & WS 12 (5 Soal)',
+        subtitle: 'Latihan Inti & Evaluasi (5 Soal)',
         xpReward: 25,
         questions: [
           {
@@ -262,7 +262,7 @@ export const CURRICULUM_UNITS: UnitItem[] = [
             label: 'Susun kalimat dengan subjek tunggal:',
             prompt: 'Terjemahkan: "Dia (lk) membaca buku setiap hari."',
             indonesianHint: 'Dia membaca buku setiap hari.',
-            tokens: ['He', 'reads', 'books', 'every', 'day', 'read'],
+            tokens: ['every', 'reads', 'day', 'He', 'read', 'books'],
             correctSentence: 'He reads books every day',
             explanation: 'Subjek tunggal "He" wajib memakai kata kerja berakhiran -s yaitu "reads". Bentuk dasar "read" hanya dipakai untuk subjek I, You, We, atau They.'
           },
@@ -403,7 +403,7 @@ export const CURRICULUM_UNITS: UnitItem[] = [
             label: 'Susun kalimat aktivitas berlangsung:',
             prompt: 'Terjemahkan: "Kami sedang menguji prototipe sekarang."',
             indonesianHint: 'Kami sedang menguji prototipe sekarang.',
-            tokens: ['We', 'are', 'testing', 'the', 'prototype', 'now', 'is'],
+            tokens: ['testing', 'now', 'We', 'is', 'prototype', 'are', 'the'],
             correctSentence: 'We are testing the prototype now',
             explanation: 'Subjek jamak "We" membutuhkan "are" diikuti Verb-ing "testing" untuk kejadian yang sedang berlangsung sekarang ("now").'
           },

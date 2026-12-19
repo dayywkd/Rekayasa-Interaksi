@@ -186,6 +186,7 @@ export const App: React.FC = () => {
           state={state}
           onOpenGrammar={(unitId) => setRoute({ view: 'grammar', unitId, origin: 'home' })}
           onStartLesson={handleStartLesson}
+          onOpenRefill={() => handleOpenRefill(state.battery === 0 ? 'empty' : 'quiz')}
         />
       );
     } else if (activeTab === 'notes') {
@@ -209,7 +210,7 @@ export const App: React.FC = () => {
           state={state}
           onActivatePause={(days, reason) => {
             dispatch({ type: 'ACTIVATE_STREAK_PAUSE', days, reason });
-            showToast(`Mode Jeda Sakit (${days} hari) aktif! Rekor streak aman.`);
+            showToast(`Mode Jeda Streak (${days} hari) aktif! Rekor streak aman.`);
           }}
           onDeactivatePause={() => {
             dispatch({ type: 'DEACTIVATE_STREAK_PAUSE' });
@@ -226,7 +227,11 @@ export const App: React.FC = () => {
             dispatch({ type: 'CLEAN_CACHE_NOW' });
             showToast('Cache lokal dibersihkan menjadi 4 MB.');
           }}
-          onToggleSound={() => dispatch({ type: 'TOGGLE_SOUND_EFFECTS' })}
+          onToggleSound={() => {
+            const nextEnabled = !state.soundEffectsEnabled;
+            dispatch({ type: 'TOGGLE_SOUND_EFFECTS' });
+            showToast(nextEnabled ? 'Efek suara diaktifkan.' : 'Efek suara dimatikan.');
+          }}
           onOpenStreakPause={() => setRoute({ view: 'tab', tab: 'pause' })}
           onSimulateDepleteEnergy={() => {
             dispatch({ type: 'SIMULATE_DEPLETE_ENERGY' });
@@ -288,7 +293,7 @@ export const App: React.FC = () => {
               .<br />
               {state.battery < state.maxBattery
                 ? `Regenerasi otomatis +1 energi dalam ${formatHMS(remainingMs)}.`
-                : 'Kuota energi kamu sudah penuh.'}
+                : 'Kuota energi kamu sudah penuh (5/5). Jika nanti berkurang atau habis, kamu selalu bisa mengisi ulang gratis kapan saja lewat Kuis Kilat (3 soal).'}
             </div>
             {state.battery < state.maxBattery && (
               <button className="duo-btn green" onClick={() => handleOpenRefill('quiz')}>

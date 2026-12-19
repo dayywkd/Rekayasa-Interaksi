@@ -81,8 +81,8 @@ export const SummaryScreen: React.FC<SummaryScreenProps> = ({
             Ringkasan Progres Sesi
           </div>
           <div style={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.5 }}>
-            • Unit diselesaikan: <b>{summary.unitTitle}</b>
-            <br />• Catatan kesalahan baru sesi ini: <b>{summary.mistakesInSession}</b> (tersimpan di Bank Catatan).
+            • Pelajaran diselesaikan: <b>{summary.lessonTitle}</b> ({summary.unitTitle})
+            <br />• Catatan kesalahan baru sesi ini: <b>{summary.mistakesInSession}</b> (tersimpan di daftar Ulasan).
           </div>
         </div>
 
@@ -143,7 +143,7 @@ export const SummaryScreen: React.FC<SummaryScreenProps> = ({
       <footer className="session-footer">
         <div className="session-footer-inner">
           <button className="duo-btn blue" onClick={onOpenStreakPause}>
-            🛡 Atur Mode Jeda Sakit (Streak Pause)
+            🛡 Atur Mode Jeda Streak
           </button>
           <button className="duo-btn green" onClick={onGoHome}>
             🏠 Kembali ke Beranda

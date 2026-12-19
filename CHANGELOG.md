@@ -4,6 +4,30 @@ Catatan kronologis perubahan dokumen PRD, rancangan wireframe, dan prototipe int
 
 ---
 
+## [2.2.0] - 2026-12-19
+### Added
+- Paket lengkap pengumpulan **Penilaian Akhir (Worksheet 13)**:
+  - **[`prd-only/`](./prd-only):** Proyek mandiri **PRD Only** (PRD pada `README.md`, `CHANGELOG.md`, aplikasi PHP 8 + Database `database.sql` MySQL/SQLite, & `tests/smoke_test.php`).
+  - **[`prd-ux-skill/`](./prd-ux-skill):** Proyek mandiri **PRD + UX Skill** (`README.md` PRD, `CHANGELOG.md`, `ACCEPTANCE-CRITERIA.md`, `AGENTS.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, `UX-SPEC.md`, `PERBANDINGAN-PRD-VS-UX-SKILL.md`, aplikasi PHP 8 + `database.sql` High-Fidelity Duolingo UX, & `tests/ux_acceptance_test.php`).
+  - **[`pengujian-ux/`](./pengujian-ux):** Paket **Link Pengujian UX** (Kuesioner `01_Kuesioner_Usability_DuoFree.md/.docx`, folder bukti penyebaran `02_Bukti_Penyebaran_Kuesioner/`, template analisa kuesioner SUS `03_Analisa_Hasil_Kuesioner.md/.docx`, & analisa UX komprehensif `04_Analisa_UX_Tugas_Akhir.md`).
+- Pembaruan [Worksheet13_UsabilityTesting.md](./Worksheet13_UsabilityTesting.md), `202310370311272_UdayAbdulRozaqWakid_Worksheet13_UsabilityTesting.docx`, dan [README.md](./README.md) agar memuat ketiga link wajib Penilaian Akhir.
+
+---
+
+## [2.1.0] - 2026-12-14
+### Added
+- Laporan lengkap **Worksheet 13 — Usability Testing** ([Worksheet13_UsabilityTesting.md](./Worksheet13_UsabilityTesting.md) & [202310370311272_UdayAbdulRozaqWakid_Worksheet13_UsabilityTesting.docx](./202310370311272_UdayAbdulRozaqWakid_Worksheet13_UsabilityTesting.docx)), skrip pembangun DOCX (`scripts/build_ws13_docx.mjs`), serta bukti uji (`usability_test_screenshots/`) dari 5 sesi *Blind Usability Walkthrough* (`U1–U5`).
+- Pengujian regresi tambahan di `app/src/__tests__/prdAcceptance.test.ts` (total 6 tes Vitest).
+
+### Fixed & Changed (Tindak Lanjut Temuan P1–P3 Worksheet 13)
+- **P1 — Bahasa Produk Bebas Jargon:** Menghapus seluruh kode internal (`UX-01`–`UX-05`, `US-01`–`US-05`, `PRD v1.1`, `WS 12`) dan tanda markdown mentah (`*Moment of Truth*`) dari layar pelajar.
+- **P1 — Mitigasi Audio 1-Klik & Status Suara:** Menambahkan status pemutaran audio dan tombol langsung **1-klik** *Audio bermasalah? Ganti langsung ke Soal Teks (Gratis)* di dalam kartu audio `LessonScreen.tsx`, serta reset sinkron antar-soal agar tidak terjadi kilas jawaban benar.
+- **P1 — Discoverability Energi di Seluler:** Menambahkan banner pemulihan energi khusus layar HP (`< 960px`) di `HomeScreen.tsx` saat energi `< 5` dan penjelasan isi ulang gratis pada modal `5/5`.
+- **P2 — Tata Letak & Konsistensi Interaksi:** Memindahkan `.toast-banner` ke bagian bawah layar (`pointer-events: none`) agar tidak menutupi pil header/progress bar, menambah tombol keluar (`✕`) di `RefillScreen.tsx`, menyeragamkan status `disabled` pada tombol `Periksa Jawaban`, mengganti tab `Catatan` → `Ulasan` dengan hitungan catatan aktif yang konsisten, menambah toast konfirmasi toggle suara, serta membuat copy **Mode Jeda Streak** netral untuk alasan sakit/ujian/keluarga.
+- **P3 — Kurikulum & Mobile Wrapping:** Menampilkan urutan kronologis Bagian 1 → Bagian 2 (Aktif) → Bagian 3 dengan unit tuntas dapat diringkas, mengacak token *Word Bank*, mengubah copy ringkasan menjadi *Pelajaran diselesaikan*, serta mengizinkan *word-wrap* tombol di layar `<= 460px`.
+
+---
+
 ## [2.0.0] - 2026-11-29
 ### Added
 - Aplikasi Web / PWA penuh pada folder `app/` menggunakan **React + TypeScript + Vite** (`app/src/`, `app/public/`, serta hasil build siap GitHub Pages di `app/dist/`) yang mengimplementasikan seluruh fitur PRD `v1.1` (`UX-01` – `UX-05` & `US-01` – `US-05`) dengan tetap mempertahankan versi `PRD.md` pada `v1.1`.

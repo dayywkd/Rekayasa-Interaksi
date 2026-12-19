@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { X } from 'lucide-react';
 import { REFILL_QUESTION_POOL } from '../data/curriculum';
 import type { AppState } from '../types';
 import { formatHMS } from '../state/appStore';
@@ -46,6 +47,9 @@ export const RefillScreen: React.FC<RefillScreenProps> = ({
     return (
       <div className="session-page">
         <header className="session-topbar" style={{ borderBottom: '2px solid var(--line)' }}>
+          <button className="stat-pill" onClick={onGoHome} title="Kembali ke Beranda" aria-label="Batal dan kembali ke beranda">
+            <X size={18} strokeWidth={2.8} />
+          </button>
           <span className="h-title" style={{ flex: 1 }}>
             Energi Belajar Habis
           </span>
@@ -89,7 +93,7 @@ export const RefillScreen: React.FC<RefillScreenProps> = ({
 
           <div className="duo-card" style={{ gap: 12 }}>
             <div className="lbl-xs" style={{ color: 'var(--ink-muted)' }}>
-              Pilihan Lanjut Belajar (Adil &amp; Sejajar — US-01)
+              Pilihan Lanjut Belajar (Gratis &amp; Instan)
             </div>
             <button
               className="duo-btn green"
@@ -147,6 +151,14 @@ export const RefillScreen: React.FC<RefillScreenProps> = ({
     return (
       <div className="session-page">
         <header className="session-topbar">
+          <button
+            className="stat-pill"
+            onClick={onGoHome}
+            title="Batalkan Kuis Pemulihan"
+            aria-label="Batalkan kuis pemulihan energi"
+          >
+            <X size={18} strokeWidth={2.8} />
+          </button>
           <span style={{ fontSize: 14, fontWeight: 900, color: 'var(--duo-green-ink)' }}>
             ⚡ Pemulihan Energi
           </span>

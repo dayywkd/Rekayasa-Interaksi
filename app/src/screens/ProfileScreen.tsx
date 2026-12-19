@@ -31,7 +31,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         <OwlMascot mood="happy" size={76} />
         <div>
           <div className="lbl-xs" style={{ color: 'var(--duo-blue-ink)' }}>
-            Persona Pengguna Acuan (PRD v1.1)
+            Profil Pelajar (Akun Gratis)
           </div>
           <div className="h-title">Rizky Ramadhan</div>
           <div className="h-sub">Mahasiswa / Pelajar Mandiri • 21 Tahun</div>
@@ -43,14 +43,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
       <div className="free-pill">
         <span>✓ Status: Akun Gratis Aktif — Tanpa Biaya</span>
-        <span>Transparan (UX-04)</span>
+        <span>Aktif Selamanya</span>
       </div>
 
-      {/* UX-05: Manajemen Memori & Cache */}
+      {/* Manajemen Memori & Cache */}
       <div className="duo-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span className="lbl-xs" style={{ color: 'var(--ink-muted)' }}>
-            Manajemen Memori &amp; Performa (UX-05)
+            Manajemen Memori &amp; Cache
           </span>
           <span style={{ fontSize: 12.5, fontWeight: 900, color: 'var(--duo-blue-ink)' }}>
             {state.cacheMb} MB / {CACHE_AUTO_CLEAN_LIMIT_MB} MB
@@ -87,7 +87,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <span>Efek Suara: {state.soundEffectsEnabled ? 'Aktif' : 'Nonaktif'}</span>
           </button>
           <button className="duo-btn blue sm" onClick={onOpenStreakPause}>
-            🛡 Kelola Mode Jeda Sakit ({state.streakPaused ? 'Aktif' : 'Nonaktif'})
+            🛡 Kelola Mode Jeda Streak ({state.streakPaused ? 'Aktif' : 'Nonaktif'})
           </button>
         </div>
       </div>
@@ -109,7 +109,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         >
           <span style={{ fontSize: 13, fontWeight: 900, color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Sparkles size={16} />
-            <span>Alat Simulasi Pengujian PRD (US-01 – US-05)</span>
+            <span>Alat Simulasi &amp; Reset Data</span>
           </span>
           {showTestTools ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
         </button>
@@ -117,13 +117,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         {showTestTools && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingTop: 6 }}>
             <div className="h-sub" style={{ fontSize: 12 }}>
-              Gunakan tombol berikut saat presentasi untuk menguji skenario *Moment of Truth* dan *auto-clean cache* secara instan:
+              Gunakan tombol berikut untuk menguji kondisi energi habis, pembersihan cache otomatis, atau mengembalikan data ke kondisi awal:
             </div>
             <button className="duo-btn red sm" style={{ width: '100%' }} onClick={onSimulateDepleteEnergy}>
-              🪫 Simulasi Energi Habis (0/5) → Buka Practice to Refill (US-01)
+              🪫 Simulasi Energi Habis (0/5) → Isi Ulang Gratis
             </button>
             <button className="duo-btn blue sm" style={{ width: '100%' }} onClick={onSimulateCacheSpike}>
-              📦 Simulasi Lonjakan Cache &gt; 100 MB → Uji Auto-Clean (US-05)
+              📦 Simulasi Cache &gt; 100 MB (Uji Auto-Clean)
             </button>
             <button className="duo-btn white sm" style={{ width: '100%' }} onClick={onResetAll}>
               <RotateCcw size={14} />

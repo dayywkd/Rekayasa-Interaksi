@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, RefreshCw, Volume2, X } from 'lucide-react';
+import { RefreshCw, Volume2, X } from 'lucide-react';
 import type { AppState, ExerciseQuestion, LessonItem, MistakeRecord, UnitItem } from '../types';
 import { isSpeechAvailable, playTone, speakEnglish } from '../utils/audio';
 import { EnergySvg } from '../components/DuoAssets';
@@ -43,28 +43,32 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
   const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
   const [pickedTokenIndices, setPickedTokenIndices] = useState<number[]>([]);
   const [answerStatus, setAnswerStatus] = useState<'idle' | 'validation' | 'correct' | 'wrong'>('idle');
-  const [audioErrorMode, setAudioErrorMode] = useState(false);
-  const [audioPlaying, setAudioPlaying] = useState(false);
+  const [audioPlaying, setAudioPlaying] = useState<'normal' | 'slow' | null>(null);
 
-  // Reset per-question local inputs when moving to another question
-  useEffect(() => {
+  const resetQuestionUi = () => {
     setSelectedOpt(null);
     setPickedTokenIndices([]);
     setAnswerStatus('idle');
-    setAudioErrorMode(false);
-    setAudioPlaying(false);
+    setAudioPlaying(null);
+  };
+
+  // Reset per-question local inputs cleanly if question or replacement updates
+  useEffect(() => {
+    resetQuestionUi();
   }, [qIndex, isReplaced, lesson.id]);
 
   if (!activeQuestion) return null;
 
   const pct = Math.round(((qIndex + 1) / lesson.questions.length) * 100);
   const audioReady = isSpeechAvailable();
+  const isAnswerEmpty =
+    activeQuestion.type === 'wordbank' ? pickedTokenIndices.length === 0 : selectedOpt === null;
 
   const handlePlayAudio = (rate: 'normal' | 'slow') => {
     if (activeQuestion.type !== 'listening') return;
-    setAudioPlaying(true);
+    setAudioPlaying(rate);
     speakEnglish(activeQuestion.audioSentence, rate, state.soundEffectsEnabled, () => {
-      setAudioPlaying(false);
+      setAudioPlaying(null);
     });
   };
 
@@ -120,10 +124,11 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
 
   const handleNext = () => {
     if (answerStatus === 'wrong' && state.battery === 0) {
-      // UX-01: Energi habis -> ke Screen 4 dengan menyimpan konteks soal saat ini
+      resetQuestionUi();
       onGoRefill();
       return;
     }
+    resetQuestionUi();
     if (qIndex < lesson.questions.length - 1) {
       onAdvanceQuestion();
     } else {
@@ -168,11 +173,11 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
           {activeQuestion.prompt}
         </h1>
 
-        {activeQuestion.type === 'listening' && !audioErrorMode && (
+        {activeQuestion.type === 'listening' && (
           <div className="duo-card blue" style={{ alignItems: 'center', textAlign: 'center' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span className="stat-pill static energy-ok" style={{ fontSize: 11, padding: '3px 9px' }}>
-                ● {audioReady ? 'Audio siap diputar' : 'Audio simulasi siap'}
+                ● {audioPlaying ? 'Sedang memutar suara...' : audioReady ? 'Audio siap diputar' : 'Audio simulasi siap'}
               </span>
               <span style={{ fontSize: 12, fontWeight: 800 }}>Kecepatan Normal / Lambat</span>
             </div>
@@ -180,10 +185,10 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
             <div style={{ display: 'flex', gap: 10, width: '100%', maxWidth: 440 }}>
               <button className="duo-btn blue" style={{ flex: 1.5 }} onClick={() => handlePlayAudio('normal')}>
                 <Volume2 size={18} />
-                <span>Putar Audio</span>
+                <span>{audioPlaying === 'normal' ? 'Memutar...' : 'Putar Audio'}</span>
               </button>
               <button className="duo-btn white sm" style={{ flex: 0.9, padding: '12px 10px' }} onClick={() => handlePlayAudio('slow')}>
-                🐢 Lambat
+                {audioPlaying === 'slow' ? 'Memutar Pelan...' : '🐢 Lambat'}
               </button>
             </div>
 
@@ -194,37 +199,20 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
               <span className="wave-bar" />
               <span className="wave-bar" />
             </div>
-          </div>
-        )}
 
-        {activeQuestion.type === 'listening' && audioErrorMode && (
-          <div className="duo-card yellow">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, fontWeight: 900 }}>
-              <AlertTriangle size={18} />
-              <span>Audio Tidak Dapat Diputar</span>
-            </div>
-            <div style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.45 }}>
-              Berkas audio gagal dimuat atau speaker perangkat bermasalah.{' '}
-              <b>Kuota energi kamu tetap utuh ({state.battery}/{state.maxBattery}).</b>
-            </div>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            {answerStatus !== 'correct' && answerStatus !== 'wrong' && (
               <button
                 className="duo-btn white sm"
+                style={{ width: '100%', marginTop: 2 }}
                 onClick={() => {
-                  setAudioErrorMode(false);
-                  handlePlayAudio('normal');
+                  resetQuestionUi();
+                  onReplaceAudioQuestion(baseQuestion.id);
                 }}
               >
                 <RefreshCw size={14} />
-                <span>Coba Muat Ulang Audio</span>
+                <span>Audio bermasalah? Ganti langsung ke Soal Teks (Gratis)</span>
               </button>
-              <button
-                className="duo-btn blue sm"
-                onClick={() => onReplaceAudioQuestion(baseQuestion.id)}
-              >
-                ⇄ Ganti ke Soal Teks (Tanpa Potong Energi)
-              </button>
-            </div>
+            )}
           </div>
         )}
 
@@ -301,14 +289,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
           </div>
         )}
 
-        {activeQuestion.type === 'listening' &&
-          !audioErrorMode &&
-          answerStatus !== 'correct' &&
-          answerStatus !== 'wrong' && (
-            <button className="duo-btn ghost" onClick={() => setAudioErrorMode(true)}>
-              ⚠ Audio bermasalah? Ganti ke soal teks (tanpa potong energi)
-            </button>
-          )}
+        {/* 1-klik ganti ke soal teks sudah ada di dalam kartu audio di atas */}
       </main>
 
       <footer
@@ -386,7 +367,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
           )}
 
           {(answerStatus === 'idle' || answerStatus === 'validation') && (
-            <button className="duo-btn green" onClick={handleCheck}>
+            <button className="duo-btn green" disabled={isAnswerEmpty} onClick={handleCheck}>
               Periksa Jawaban
             </button>
           )}

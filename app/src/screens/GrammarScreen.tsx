@@ -62,7 +62,7 @@ export const GrammarScreen: React.FC<GrammarScreenProps> = ({
 
         <div className="duo-card">
           <div className="lbl-xs" style={{ color: 'var(--ink-muted)' }}>
-            Aturan Perubahan Kata Kerja (Perbandingan 2 Kolom)
+            Aturan Perubahan Kata Kerja
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10 }}>
             {note.ruleCards.map((rc) => {
@@ -99,7 +99,7 @@ export const GrammarScreen: React.FC<GrammarScreenProps> = ({
         <div className="duo-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="lbl-xs" style={{ color: 'var(--ink-muted)' }}>
-              Contoh Kalimat &amp; Pelafalan Audio (UX-05)
+              Contoh Kalimat &amp; Pelafalan Audio
             </span>
             <span className="stat-pill static energy-ok" style={{ fontSize: 11, padding: '3px 9px' }}>
               ● {audioReady ? 'Audio siap' : 'Mode simulasi suara'}

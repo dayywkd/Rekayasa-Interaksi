@@ -50,6 +50,8 @@ body {
   display: flex;
   flex-direction: column;
   background: #ffffff;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 .desktop-sidebar {
@@ -117,6 +119,14 @@ body {
     gap: 5px;
   }
 
+  .duo-btn,
+  .duo-btn.sm {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
   .guidebook-btn {
     font-size: 11.5px;
     padding: 9px 12px;
@@ -133,9 +143,26 @@ body {
   }
 }
 
+.mobile-energy-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 2px solid #ffd8a8;
+  background: var(--duo-orange-soft);
+}
+
+.mobile-energy-banner.zero {
+  border-color: #ffb3b5;
+  background: var(--duo-red-soft);
+}
+
 @media (min-width: 960px) {
   .mobile-topbar,
-  .mobile-bottom-nav {
+  .mobile-bottom-nav,
+  .mobile-energy-banner {
     display: none;
   }
 
@@ -960,7 +987,7 @@ body {
 
 .toast-banner {
   position: fixed;
-  top: 16px;
+  bottom: 84px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 80;
@@ -973,6 +1000,13 @@ body {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
   max-width: 92vw;
   text-align: center;
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .toast-banner {
+    bottom: 24px;
+  }
 }
 
 .lbl-xs {

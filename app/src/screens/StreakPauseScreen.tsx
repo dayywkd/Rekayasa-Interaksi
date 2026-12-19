@@ -43,12 +43,12 @@ export const StreakPauseScreen: React.FC<StreakPauseScreenProps> = ({
             selama <b>{state.pauseDays} hari</b> (hingga{' '}
             <b>{formatIndonesianDate(state.pauseUntilIso)}</b>).
           </div>
-          <span className="stat-pill static shield">Status Ikon: 🔥 → 🛡 Terjaga (Menenangkan)</span>
+          <span className="stat-pill static shield">Status Ikon: 🔥 → 🛡 Terjaga</span>
         </div>
 
         <div className="duo-card">
           <div className="lbl-xs" style={{ color: 'var(--ink-muted)' }}>
-            Ringkasan Perlindungan Streak (UX-03)
+            Ringkasan Perlindungan Streak
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, fontWeight: 700 }}>
             <span>Rekor Saat Ini:</span>
@@ -70,7 +70,7 @@ export const StreakPauseScreen: React.FC<StreakPauseScreenProps> = ({
           🏠 Kembali ke Beranda
         </button>
         <button className="duo-btn ghost" onClick={onDeactivatePause}>
-          Saya Sudah Sehat — Akhiri Mode Jeda
+          Akhiri Mode Jeda &amp; Lanjut Belajar
         </button>
       </div>
     );
@@ -82,10 +82,10 @@ export const StreakPauseScreen: React.FC<StreakPauseScreenProps> = ({
         <OwlMascot mood="shield" size={76} />
         <div>
           <div className="h-title" style={{ color: 'var(--duo-blue-ink)' }}>
-            Mode Jeda Darurat / Sakit
+            Mode Jeda Streak
           </div>
           <div style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.45, marginTop: 4 }}>
-            Sedang sakit atau ada kondisi darurat? Aktifkan jeda agar rekor{' '}
+            Sedang sakit, ujian, atau ada urusan darurat? Aktifkan jeda agar rekor{' '}
             <b>{state.streakDays} Hari</b> kamu tetap terlindungi tanpa tekanan belajar paksa.
           </div>
         </div>
@@ -93,7 +93,7 @@ export const StreakPauseScreen: React.FC<StreakPauseScreenProps> = ({
 
       <div className="duo-card">
         <div className="lbl-xs" style={{ color: 'var(--ink-muted)' }}>
-          Pilih Durasi Perlindungan (Maks. 3 Hari — US-03)
+          Pilih Durasi Perlindungan (Maks. 3 Hari)
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
           {([1, 2, 3] as const).map((d) => (
@@ -131,7 +131,7 @@ export const StreakPauseScreen: React.FC<StreakPauseScreenProps> = ({
       </div>
 
       <button className="duo-btn blue" onClick={() => onActivatePause(days, reason)}>
-        🛡 Aktifkan Mode Jeda Sakit ({days} Hari)
+        🛡 Aktifkan Mode Jeda ({days} Hari)
       </button>
     </div>
   );

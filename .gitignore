@@ -1,5 +1,8 @@
 ~$*.docx
 app/node_modules/
+prd-only/database/
+prd-ux-skill/database/
+*.sqlite
 scripts/_tmp_html/
 scripts/_edge_profile/
 scripts/_proto_preview.png

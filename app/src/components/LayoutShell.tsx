@@ -36,7 +36,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
     { id: 'learn', label: 'Belajar', icon: <Home size={20} strokeWidth={2.5} /> },
     {
       id: 'notes',
-      label: 'Catatan',
+      label: 'Ulasan',
       icon: <BookOpen size={20} strokeWidth={2.5} />,
       badge: activeMistakeCount > 0 ? activeMistakeCount : undefined
     },
@@ -132,10 +132,10 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
             </button>
           </div>
 
-          {/* Energy & Instant Refill Card (UX-01) */}
+          {/* Energy & Instant Refill Card */}
           <div className={`duo-card ${state.battery === 0 ? 'red' : ''}`}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="lbl-xs">Energi Belajar (UX-01)</span>
+              <span className="lbl-xs">Energi Belajar</span>
               <span className={`stat-pill static ${energyClass}`} style={{ padding: '2px 8px', fontSize: 11.5 }}>
                 {state.battery}/{state.maxBattery}
               </span>
@@ -143,7 +143,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
             <div style={{ fontSize: 13, fontWeight: 700 }}>
               {state.battery < state.maxBattery
                 ? `Regenerasi +1 energi dalam ${formatHMS(remainingMs)}`
-                : 'Energi penuh! Siap belajar tanpa batas waktu.'}
+                : 'Energi penuh! Jika berkurang, pulihkan gratis kapan saja lewat Kuis Kilat.'}
             </div>
             {state.battery < state.maxBattery && (
               <button className="duo-btn green sm" style={{ width: '100%' }} onClick={onGoRefill}>
@@ -169,15 +169,17 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
               />
             </div>
             <div className="h-sub" style={{ fontSize: 12 }}>
-              Total XP Terkumpul: <b>{state.xp} XP</b> • Bebas pop-up iklan (UX-04).
+              Total XP Terkumpul: <b>{state.xp} XP</b> • Belajar nyaman tanpa pop-up iklan.
             </div>
           </div>
 
-          {/* Quick Notes & Cache Summary */}
+          {/* Quick Review Summary */}
           <div className="duo-card blue">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="lbl-xs">Bank Catatan &amp; Memori</span>
-              <span style={{ fontSize: 11.5, fontWeight: 900 }}>{state.cacheMb} MB / 100 MB</span>
+              <span className="lbl-xs">Ulasan Kesalahan</span>
+              <span className="stat-pill static blue" style={{ padding: '2px 8px', fontSize: 11 }}>
+                {activeMistakeCount} Aktif
+              </span>
             </div>
             <div style={{ fontSize: 12.5, fontWeight: 700 }}>
               {activeMistakeCount === 0
@@ -185,7 +187,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
                 : `${activeMistakeCount} catatan kesalahan siap ditinjau ulang.`}
             </div>
             <button className="duo-btn white sm" onClick={() => onSelectTab('notes')}>
-              📘 Buka Bank Catatan
+              📘 Buka Daftar Ulasan
             </button>
           </div>
         </aside>

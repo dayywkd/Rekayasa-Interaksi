@@ -44,17 +44,21 @@ export const NotesBankScreen: React.FC<NotesBankScreenProps> = ({
     );
   }
 
+  const activeMistakeCount = state.mistakes.filter((m) => !m.mastered).length;
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div className="duo-card blue">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
           <div>
-            <div className="lbl-xs">Bank Catatan Kesalahan (UX-02)</div>
+            <div className="lbl-xs">Ulasan Kesalahan</div>
             <div className="h-title" style={{ color: '#0B557A', marginTop: 2 }}>
-              {state.mistakes.length} Catatan Pembahasan Tersimpan
+              {activeMistakeCount > 0
+                ? `${activeMistakeCount} Catatan Perlu Ditinjau (${state.mistakes.length} Total)`
+                : `Semua ${state.mistakes.length} Catatan Sudah Dipahami ✓`}
             </div>
           </div>
-          <button className="duo-btn white sm" onClick={onClearMistakes} title="Kosongkan untuk demo Empty State">
+          <button className="duo-btn white sm" onClick={onClearMistakes} title="Bersihkan seluruh daftar ulasan">
             <Trash2 size={14} />
             <span>Kosongkan</span>
           </button>
