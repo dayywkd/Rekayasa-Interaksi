@@ -4,11 +4,27 @@
 **Peneliti:** Uday Abdul Rozaq Wakid (`NIM: 202310370311272`)
 **Mata Kuliah:** Rekayasa Interaksi (UX)
 
-> **Petunjuk Pengisian (Untuk Google Form / Hardcopy):**
-> Responden diminta mencoba terlebih dahulu **Aplikasi Web DuoFree** (versi *PRD Only* dan versi *PRD + UX Skill*) selama ±3–5 menit untuk mengerjakan: (1) Baca tata bahasa & selesaikan latihan, (2) Pulihkan energi secara gratis, dan (3) Aktifkan Mode Jeda Streak. Kemudian beri tanda centang (`✓`) atau lingkari angka **1 s.d. 5** sesuai pengalaman nyata Anda:
-> - **1** = Sangat Tidak Setuju | **2** = Tidak Setuju | **3** = Netral | **4** = Setuju | **5** = Sangat Setuju
+> **Instrumen Google Form Aktif (`19 Desember 2026`, `n = 5`):**
+> Kuesioner ini disebarkan menggunakan versi ringkas Google Form di **https://forms.gle/66JWqtDfxhgTfCK97** agar responden dapat langsung mengevaluasi kedua versi live (*PRD Only*: `https://duofree.infinityfreeapp.com/prd-only/` dan *PRD + UX Skill*: `https://duofree.infinityfreeapp.com/prd-ux-skill/index.php`) dalam ±3–5 menit. Skala Likert **1 s.d. 5** (**1** = Sangat Tidak Setuju/Sulit/Buruk, **5** = Sangat Setuju/Mudah/Baik).
 
 ---
+
+## Ringkasan 11 Butir Google Form yang Disebarkan (`forms.gle/66JWqtDfxhgTfCK97`)
+
+1. **Identitas Responden (`2` butir):** Nama / Inisial dan Pekerjaan / Peran (Mahasiswa/Pelajar/Umum).
+2. **Penilaian Skala Likert 1–5 (`Q1–Q6`, `6` butir):**
+   - **Q1:** Kemudahan memahami alur aplikasi & tombol utama sejak pertama kali dibuka.
+   - **Q2 (`UX-01`):** Kemudahan menemukan dan menggunakan fitur **Latihan Pulihkan Energi (+2)** saat energi habis.
+   - **Q3 (`UX-02`):** Kejelasan **Catatan Tata Bahasa** dan pembahasan singkat saat menjawab salah.
+   - **Q4 (`UX-03`):** Kebermanfaatan fitur **Mode Jeda Streak (1–3 Hari)** untuk menjaga konsistensi tanpa cemas.
+   - **Q5 (`UX-04`):** Kenyamanan belajar karena bebas iklan pop-up mendadak dan kemudahan menutup promo.
+   - **Q6 (`UX-05`):** Bantuan opsi **Ganti Soal Audio ke Teks** dan kejelasan **Ulasan Kesalahan**.
+3. **Perbandingan A/B (`1` butir):** Versi mana yang terasa lebih nyaman, jelas, dan mudah digunakan (`Versi PRD Only` / `Versi PRD + UX Skill` / `Sama saja`).
+4. **Pertanyaan Terbuka (`2` butir):** Bagian/tombol yang masih membingungkan (kendala) dan saran perbaikan singkat.
+
+---
+
+## Versi Lengkap Referensi Akademik (10 Butir SUS + 5 Butir UX)
 
 ## Bagian A — Identitas Responden
 

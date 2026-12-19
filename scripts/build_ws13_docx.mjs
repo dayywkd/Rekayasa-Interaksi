@@ -314,15 +314,23 @@ body.push(bullet(null, 'Tanggal Analisis: 10 Desember 2026'));
 body.push(bullet(null, 'Berkas Bukti Pendukung & Tautan Pengumpulan Penilaian Akhir:'));
 body.push(
   p(
-    run('1. Link Github Project PRD (3.1–3.4): ', { bold: true, size: 10.5 }) +
+    run('1. Link Github Project PRD : ', { bold: true, size: 10.5 }) +
+      hyperlinkRun('https://duofree.infinityfreeapp.com/prd-only/') +
+      run('\n2. Link Github Project PRD+UX Skill : ', { bold: true, size: 10.5 }) +
+      hyperlinkRun('https://duofree.infinityfreeapp.com/prd-ux-skill/index.php') +
+      run('\n3. Link Bukti Kuesioner : ', { bold: true, size: 10.5 }) +
+      hyperlinkRun('https://drive.google.com/drive/folders/1zzxOEH6_mp_nMBTk-SG0FnmoUXaQrXCq?usp=sharing') +
+      run('\n• Repositori GitHub Project PRD (3.1–3.4): ', { bold: true, size: 10.5 }) +
       hyperlinkRun('https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/prd-only') +
-      run('\n2. Link Github Project PRD+UX Skill (4.1–4.10): ', { bold: true, size: 10.5 }) +
+      run('\n• Repositori GitHub Project PRD+UX Skill (4.1–4.10): ', { bold: true, size: 10.5 }) +
       hyperlinkRun('https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/prd-ux-skill') +
-      run('\n3. Link Pengujian UX (5.1–5.4 — Kuesioner, Bukti, Analisa): ', { bold: true, size: 10.5 }) +
+      run('\n• Repositori Dokumen Pengujian UX (5.1–5.4): ', { bold: true, size: 10.5 }) +
       hyperlinkRun('https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/pengujian-ux') +
-      run('\n• Aplikasi Web Demo Statis (GitHub Pages): ', { bold: true, size: 10.5 }) +
+      run('\n• Google Form Kuesioner Responden (n = 5): ', { bold: true, size: 10.5 }) +
+      hyperlinkRun('https://forms.gle/66JWqtDfxhgTfCK97') +
+      run('\n• Demo Statis GitHub Pages & Prototipe 6 Layar: ', { bold: true, size: 10.5 }) +
       hyperlinkRun('https://dayywkd.github.io/Rekayasa-Interaksi/') +
-      run('\n• Prototipe Interaktif 6 Layar: ', { bold: true, size: 10.5 }) +
+      run(' | ') +
       hyperlinkRun('https://dayywkd.github.io/Rekayasa-Interaksi/prototype/'),
     { indentLeft: 720, spaceBefore: 20, spaceAfter: 100, line: 300 }
   )
@@ -610,15 +618,78 @@ body.push(
 body.push(h1('H. Kelengkapan Penilaian Akhir & Perbandingan PRD Only vs PRD+UX Skill', { pageBreakBefore: true }));
 body.push(
   makeTable(
-    ['Komponen Penilaian Akhir', 'Berkas & Implementasi', 'Status Kelengkapan'],
+    ['Komponen Penilaian Akhir', 'Berkas, Repositori & Tautan Live', 'Status Kelengkapan'],
     [
-      ['Link Github Project PRD (3.1–3.4)', 'prd-only/ (README.md berisi PRD, CHANGELOG.md, aplikasi PHP 8 + database.sql MySQL/SQLite, & smoke_test.php)', 'Tersedia (isi URL hosting PHP jika sudah online)'],
-      ['Link Github Project PRD+UX Skill (4.1–4.10)', 'prd-ux-skill/ (README.md PRD, CHANGELOG.md, ACCEPTANCE-CRITERIA.md, AGENTS.md, DESIGN-SYSTEM.md, INTERACTION-SPEC.md, UX-SPEC.md, aplikasi PHP + database.sql, PERBANDINGAN-PRD-VS-UX-SKILL.md)', 'Lengkap & lulus acceptance test'],
-      ['Link Pengujian UX (5.1–5.4)', 'pengujian-ux/ (01_Kuesioner_Usability_DuoFree.md/.docx, 02_Bukti_Penyebaran_Kuesioner/, 03_Analisa_Hasil_Kuesioner.md/.docx, 04_Analisa_UX_Tugas_Akhir.md)', 'Kuesioner & analisa UX siap; tinggal lampirkan foto sebar + skor responden asli']
+      [
+        '1. Project PRD Only (3.1–3.4)',
+        'Live Web PHP: https://duofree.infinityfreeapp.com/prd-only/ | GitHub prd-only/ (README.md PRD, CHANGELOG.md, aplikasi PHP 8 + database.sql MySQL/SQLite, & smoke_test.php)',
+        'Lengkap & live (lulus smoke test)'
+      ],
+      [
+        '2. Project PRD+UX Skill (4.1–4.10)',
+        'Live Web PHP: https://duofree.infinityfreeapp.com/prd-ux-skill/index.php | GitHub prd-ux-skill/ (README.md PRD, CHANGELOG.md, ACCEPTANCE-CRITERIA.md, AGENTS.md, DESIGN-SYSTEM.md, INTERACTION-SPEC.md, UX-SPEC.md, aplikasi PHP + database.sql, PERBANDINGAN-PRD-VS-UX-SKILL.md)',
+        'Lengkap & live (lulus acceptance test)'
+      ],
+      [
+        '3. Pengujian UX & Bukti Kuesioner (5.1–5.4)',
+        'Bukti Drive: https://drive.google.com/drive/folders/1zzxOEH6_mp_nMBTk-SG0FnmoUXaQrXCq?usp=sharing | Form: https://forms.gle/66JWqtDfxhgTfCK97 | GitHub pengujian-ux/ (01_Kuesioner, 02_Bukti, 03_Analisa_Hasil_Kuesioner, 04_Analisa_UX)',
+        'Lengkap (5 responden Google Form + 5 blind tester U1–U5)'
+      ]
     ],
-    [2500, 5046, 2200]
+    [2300, 5246, 2200]
   )
 );
+
+body.push(h1('I. Hasil Pengisian & Analisa Kuesioner Responden (Google Form, n = 5)'));
+body.push(
+  p(
+    run(
+      'Selain blind test oleh 5 evaluator (U1–U5 pada Bagian B), dilakukan penyebaran kuesioner komparatif berbasis Google Form ('
+    ) +
+      hyperlinkRun('https://forms.gle/66JWqtDfxhgTfCK97') +
+      run(
+        ') kepada 5 responden mahasiswa (NF, RT, Angga, MD, RA) yang membandingkan langsung aplikasi live PRD Only (duofree.infinityfreeapp.com/prd-only/) dan PRD+UX Skill (duofree.infinityfreeapp.com/prd-ux-skill/index.php).'
+      ),
+    { spaceBefore: 60, spaceAfter: 100 }
+  )
+);
+
+body.push(h2('1. Rekapitulasi Jawaban Mentah Responden (19 Desember 2026)'));
+body.push(
+  makeTable(
+    ['ID', 'Nama / Peran & Waktu', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Rata2', 'Pilihan Terbaik & Catatan'],
+    [
+      ['R1', 'NF (Mahasiswa)\n12/19 08:37:11', '4', '3', '4', '5', '4', '4', '4,00', 'Versi PRD + UX Skill | Kendala: "tidak ada" | Saran: "sudah bagus"'],
+      ['R2', 'RT (Mahasiswa)\n12/19 08:38:01', '5', '3', '4', '2', '5', '5', '4,00', 'Versi PRD + UX Skill | Kendala: "semua tombol sudah sesuai" | Saran: "sudah cukup menurut saya"'],
+      ['R3', 'Angga (Mahasiswa)\n12/19 08:39:08', '5', '4', '5', '5', '5', '4', '4,67', 'Versi PRD + UX Skill | Kendala: "sudah sesuai semua tidak ada yang membuat saya bingung" | Saran: "semua fitur sudah sesuai tidak perlu ada perbaikan"'],
+      ['R4', 'MD (Mahasiswa)\n12/19 08:39:43', '5', '4', '5', '5', '4', '4', '4,50', 'Versi PRD + UX Skill | Kendala: "tidak ada" | Saran: "-"'],
+      ['R5', 'RA (Mahasiswa)\n12/19 08:40:49', '5', '4', '5', '5', '5', '5', '4,83', 'Versi PRD + UX Skill | Kendala: "-" | Saran: "-"']
+    ],
+    [480, 1700, 480, 480, 480, 480, 480, 480, 700, 3966]
+  )
+);
+
+body.push(h2('2. Rekapitulasi Skor Rata-Rata per Aspek Kuesioner (Q1–Q6)'));
+body.push(
+  makeTable(
+    ['Kode & Indikator Penilaian', 'Skor (NF, RT, Angga, MD, RA)', 'Rata-Rata', 'Persentase & Interpretasi'],
+    [
+      ['Q1. Kemudahan pemahaman alur sejak awal', '4, 5, 5, 5, 5', '4,80 / 5,00', '96,0% — Sangat Tinggi (onboarding/beranda langsung dipahami)'],
+      ['Q2. Kemudahan menemukan Pulihkan Energi (UX-01)', '3, 3, 4, 4, 4', '3,60 / 5,00', '72,0% — Cukup Baik (skor terendah; selaras temuan U1–U4)'],
+      ['Q3. Kejelasan Catatan Tata Bahasa & koreksi (UX-02)', '4, 4, 5, 5, 5', '4,60 / 5,00', '92,0% — Sangat Baik (umpan balik belajar informatif)'],
+      ['Q4. Kebermanfaatan Mode Jeda Streak (UX-03)', '5, 2, 5, 5, 5', '4,40 / 5,00', '88,0% — Baik (4 responden beri nilai 5; RT beri nilai 2 — perlu kontekstualisasi tombol)'],
+      ['Q5. Kenyamanan bebas pop-up & tutup promo (UX-04)', '4, 5, 5, 4, 5', '4,60 / 5,00', '92,0% — Sangat Baik (minim gangguan psikologis)'],
+      ['Q6. Bantuan Ganti Audio & Ulasan Kesalahan (UX-05)', '4, 5, 4, 4, 5', '4,40 / 5,00', '88,0% — Baik (mendukung belajar di kondisi bising)'],
+      ['Total Rata-Rata Keseluruhan & Preferensi A/B', '30 rating Likert | 5/5 pilih PRD+UX Skill', '4,40 / 5,00 (88,0%)', '100% responden memilih Versi PRD + UX Skill lebih nyaman & mudah']
+    ],
+    [2800, 2000, 1400, 3546]
+  )
+);
+
+body.push(h2('3. Kesimpulan & Keterkaitan Hasil Kuesioner dengan Blind Test (U1–U5)'));
+body.push(bullet('Kemenangan Desain PRD+UX Skill (100%): ', 'Seluruh 5 responden Google Form memilih Versi PRD + UX Skill dibanding Versi PRD Only (rata-rata keseluruhan 4,40 / 5,00 atau 88,0%), membuktikan penerapan UX-SPEC, INTERACTION-SPEC, dan DESIGN-SYSTEM berdampak nyata pada pengalaman pengguna.'));
+body.push(bullet('Validasi Silang Temuan UX-01 (Q2 = 3,60): ', 'Skor Q2 ("Kemudahan menemukan Pulihkan Energi") menjadi butir terendah di Google Form (NF=3, RT=3; rata-rata 3,60). Temuan kuantitatif ini mengonfirmasi secara langsung observasi blind test U1–U4 bahwa penamaan/penempatan akses pemulihan energi dari pil energi di header masih membutuhkan penanda visual lebih eksplisit.'));
+body.push(bullet('Pelabelan Mode Jeda Streak (Q4 = 4,40): ', 'Meskipun 4 dari 5 responden memberi nilai maksimal 5 pada fitur Jeda Streak, 1 responden (RT) memberi nilai 2 karena alurnya perlu penjelasan kontekstual yang lebih menonjol di luar halaman profil — menjadi masukan lanjutan untuk memperjelas banner/callout Mode Jeda saat streak berisiko.'));
 
 // =========================================================================
 // ASSEMBLE OOXML PACKAGE

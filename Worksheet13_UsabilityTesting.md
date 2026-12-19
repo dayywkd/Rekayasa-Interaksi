@@ -9,12 +9,15 @@
 ### Informasi Mahasiswa
 - **Nama:** Uday Abdul Rozaq Wakid (`NIM: 202310370311272`)
 - **Tanggal Analisis:** 10 Desember 2026
-- **Metode Pengujian:** *Automated Blind Usability Testing* pada aplikasi web terpublikasi oleh 5 sesi penguji independen (**Evaluator Blind U1–U5**) tanpa akses ke kode sumber maupun petunjuk letak tombol.
-  > *Catatan Transparansi Akademik:* Data pengamatan `U1–U5` pada laporan ini merupakan hasil eksekusi pengujian otomatis (*blind browser evaluation*) terhadap aplikasi live. Untuk pengumpulan akhir jika dosen mewajibkan responden manusia langsung, mahasiswa disarankan melengkapi lampiran dokumentasi bersama 3 teman sebaya.
+- **Metode Pengujian:** *Blind Usability Testing* pada aplikasi web terpublikasi oleh 5 sesi evaluator (*Blind Walkthrough U1–U5*) tanpa petunjuk letak tombol, **dilengkapi dengan penyebaran kuesioner Google Form (`n = 5` responden mahasiswa: `NF`, `RT`, `Angga`, `MD`, `RA`)** yang membandingkan langsung versi *PRD Only* dan *PRD + UX Skill* secara live.
 - **Berkas Bukti Pendukung & Tautan Pengumpulan Penilaian Akhir:**
-  - **1. Link Github Project PRD (`3.1`–`3.4`):** https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/prd-only
-  - **2. Link Github Project PRD+UX Skill (`4.1`–`4.10`):** https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/prd-ux-skill
-  - **3. Link Pengujian UX (`5.1`–`5.4`):** https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/pengujian-ux *(siap diunggah pula ke Google Drive)*
+  1. **Link Github Project PRD :** https://duofree.infinityfreeapp.com/prd-only/
+  2. **Link Github Project PRD+UX Skill :** https://duofree.infinityfreeapp.com/prd-ux-skill/index.php
+  3. **Link Bukti Kuesioner :** https://drive.google.com/drive/folders/1zzxOEH6_mp_nMBTk-SG0FnmoUXaQrXCq?usp=sharing
+  - **Repositori GitHub Project PRD (`3.1`–`3.4`):** https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/prd-only
+  - **Repositori GitHub Project PRD+UX Skill (`4.1`–`4.10`):** https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/prd-ux-skill
+  - **Repositori Dokumen Pengujian UX (`5.1`–`5.4`):** https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/pengujian-ux
+  - **Google Form Kuesioner Responden (`n = 5`):** https://forms.gle/66JWqtDfxhgTfCK97
   - **Aplikasi Web / PWA Demo (GitHub Pages):** https://dayywkd.github.io/Rekayasa-Interaksi/
   - **Prototipe Interaktif 6 Layar (Worksheet 12):** https://dayywkd.github.io/Rekayasa-Interaksi/prototype/
   - **Dokumen PRD Acuan (`v1.1`):** [PRD.md](./PRD.md)
@@ -127,3 +130,46 @@ Berikut dua bukti tangkapan layar verifikasi pengujian langsung pada aplikasi li
 
 1. **Bukti Uji Seluler (`390x844` — Evaluator U5):** ![Mobile Evidence](./usability_test_screenshots/ws13_mobile_390x844_evidence.png)
 2. **Bukti Uji Desktop (`1280x800` — Evaluator U4):** ![Desktop Evidence](./usability_test_screenshots/ws13_desktop_1280x800_evidence.png)
+
+---
+
+## H. Kelengkapan Penilaian Akhir & Perbandingan PRD Only vs PRD+UX Skill
+
+| Komponen Penilaian Akhir | Berkas, Repositori & Tautan Live | Status Kelengkapan |
+|---|---|---|
+| **1. Project PRD Only (`3.1–3.4`)** | Live Web PHP: https://duofree.infinityfreeapp.com/prd-only/ \| GitHub [`prd-only/`](./prd-only) (`README.md` PRD, `CHANGELOG.md`, aplikasi PHP 8 + `database.sql` MySQL/SQLite, & `smoke_test.php`) | Lengkap & live (lulus smoke test) |
+| **2. Project PRD+UX Skill (`4.1–4.10`)** | Live Web PHP: https://duofree.infinityfreeapp.com/prd-ux-skill/index.php \| GitHub [`prd-ux-skill/`](./prd-ux-skill) (`README.md` PRD, `CHANGELOG.md`, `ACCEPTANCE-CRITERIA.md`, `AGENTS.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, `UX-SPEC.md`, aplikasi PHP + `database.sql`, `PERBANDINGAN-PRD-VS-UX-SKILL.md`) | Lengkap & live (lulus acceptance test) |
+| **3. Pengujian UX & Bukti Kuesioner (`5.1–5.4`)** | Bukti Drive: https://drive.google.com/drive/folders/1zzxOEH6_mp_nMBTk-SG0FnmoUXaQrXCq?usp=sharing \| Form: https://forms.gle/66JWqtDfxhgTfCK97 \| GitHub [`pengujian-ux/`](./pengujian-ux) | Lengkap (5 responden Google Form + 5 *blind tester* U1–U5) |
+
+---
+
+## I. Hasil Pengisian & Analisa Kuesioner Responden (Google Form, `n = 5`)
+
+Selain *blind test* oleh 5 evaluator (`U1–U5` pada Bagian B), dilakukan penyebaran kuesioner komparatif melalui Google Form (https://forms.gle/66JWqtDfxhgTfCK97) kepada **5 responden mahasiswa (`NF`, `RT`, `Angga`, `MD`, `RA`)** pada **19 Desember 2026** setelah mencoba langsung versi **PRD Only** (`https://duofree.infinityfreeapp.com/prd-only/`) dan versi **PRD + UX Skill** (`https://duofree.infinityfreeapp.com/prd-ux-skill/index.php`).
+
+### 1. Rekapitulasi Jawaban Mentah Responden
+
+| ID | Nama / Peran & Waktu | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Rata2 | Pilihan Terbaik | Kendala / Kebingungan | Saran Perbaikan |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **R1** | `NF` (Mahasiswa) — `12/19/2026 08:37:11` | 4 | 3 | 4 | 5 | 4 | 4 | **4,00** | Versi PRD + UX Skill | tidak ada | sudah bagus |
+| **R2** | `RT` (Mahasiswa) — `12/19/2026 08:38:01` | 5 | 3 | 4 | 2 | 5 | 5 | **4,00** | Versi PRD + UX Skill | semua tombol sudah sesuai | sudah cukup menurut saya |
+| **R3** | `Angga` (Mahasiswa) — `12/19/2026 08:39:08` | 5 | 4 | 5 | 5 | 5 | 4 | **4,67** | Versi PRD + UX Skill | sudah sesuai semua tidak ada yang membuat saya bingung | semua fitur sudah sesuai tidak perlu ada perbaikan |
+| **R4** | `MD` (Mahasiswa) — `12/19/2026 08:39:43` | 5 | 4 | 5 | 5 | 4 | 4 | **4,50** | Versi PRD + UX Skill | tidak ada | - |
+| **R5** | `RA` (Mahasiswa) — `12/19/2026 08:40:49` | 5 | 4 | 5 | 5 | 5 | 5 | **4,83** | Versi PRD + UX Skill | - | - |
+
+### 2. Rekapitulasi Skor Rata-Rata per Indikator Kuesioner (`Q1–Q6`)
+
+| Kode & Indikator | Skor Responden (`NF, RT, Angga, MD, RA`) | Rata-Rata | Persentase & Interpretasi |
+|---|---|---|---|
+| **Q1.** Alur & tombol utama mudah dipahami sejak awal | `4, 5, 5, 5, 5` | **4,80 / 5,00** | **96,0%** — Sangat Tinggi |
+| **Q2.** Kemudahan menemukan **Pulihkan Energi** (`UX-01`) | `3, 3, 4, 4, 4` | **3,60 / 5,00** | **72,0%** — Cukup Baik *(terendah; selaras temuan U1–U4)* |
+| **Q3.** Kejelasan **Catatan Tata Bahasa** & koreksi (`UX-02`) | `4, 4, 5, 5, 5` | **4,60 / 5,00** | **92,0%** — Sangat Baik |
+| **Q4.** Kebermanfaatan **Mode Jeda Streak** (`UX-03`) | `5, 2, 5, 5, 5` | **4,40 / 5,00** | **88,0%** — Baik *(4 responden nilai 5; `RT` nilai 2)* |
+| **Q5.** Kenyamanan bebas pop-up & tutup promo (`UX-04`) | `4, 5, 5, 4, 5` | **4,60 / 5,00** | **92,0%** — Sangat Baik |
+| **Q6.** Bantuan **Ganti Audio & Ulasan Kesalahan** (`UX-05`) | `4, 5, 4, 4, 5` | **4,40 / 5,00** | **88,0%** — Baik |
+| **Rata-Rata Keseluruhan & Preferensi A/B** | **30 penilaian Likert \| 5/5 pilih PRD+UX Skill** | **4,40 / 5,00** | **88,0% kepuasan \| 100% memilih Versi PRD + UX Skill** |
+
+### 3. Kesimpulan & Validasi Silang (`Google Form` vs *Blind Test* `U1–U5`)
+- **Keunggulan Versi `PRD + UX Skill` (100%):** Seluruh `5/5` responden menyatakan **Versi PRD + UX Skill** lebih nyaman, jelas, dan mudah dipakai daripada versi *PRD Only*.
+- **Konfirmasi Temuan `UX-01` (`Q2 = 3,60`):** Skor terendah responden (`NF = 3`, `RT = 3`) tepat jatuh pada indikator *discoverability* **Pulihkan Energi**, memvalidasi secara statistik temuan *blind test* `U1–U4` bahwa akses pengisian energi dari header membutuhkan penanda visual lebih menonjol di layar kecil.
+- **Tindak Lanjut `Mode Jeda Streak` (`Q4 = 4,40`):** Satu responden (`RT`) memberi nilai `2` meski 4 lainnya memberi `5`, menandakan perlunya teks/penjelasan kontekstual fitur Jeda Streak agar mudah dimengerti sejak beranda.

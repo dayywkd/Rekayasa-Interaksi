@@ -1,8 +1,5 @@
 -- Skema Database MySQL untuk Project PRD Only (DuoFree)
--- Impor file ini via phpMyAdmin (Laragon / XAMPP / Hosting PHP)
-
-CREATE DATABASE IF NOT EXISTS `duofree_prd_only` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `duofree_prd_only`;
+-- Pilih/klik nama database tujuan terlebih dahulu di phpMyAdmin (InfinityFree / Laragon / XAMPP), lalu Import file ini.
 
 CREATE TABLE IF NOT EXISTS `user_state` (
   `id` INT PRIMARY KEY DEFAULT 1,

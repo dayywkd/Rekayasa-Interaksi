@@ -15,7 +15,7 @@
 | **Mata Kuliah** | Rekayasa Interaksi (UX) |
 | **Persona Acuan** | Rizky Ramadhan (21 Tahun, Mahasiswa / Pelajar Mandiri Pengguna Akun Gratis) |
 | **Changelog (`3.2`)** | [CHANGELOG.md](./CHANGELOG.md) |
-| **Link Website (`3.4`)** | Lokal (Laragon / PHP): `http://127.0.0.1:8081/` (`php -S 127.0.0.1:8081 -t prd-only`) · Online PHP Hosting: `[TEMPELKAN_URL_HOSTING_PHP_PRD_ONLY]` *(lihat bagian Panduan Hosting di bawah)* |
+| **Link Website (`3.4`)** | **Online PHP Hosting (InfinityFree):** https://duofree.infinityfreeapp.com/prd-only/ · Lokal (Laragon / PHP): `http://127.0.0.1:8081/` (`php -S 127.0.0.1:8081 -t prd-only`) |
 
 ---
 
@@ -106,4 +106,4 @@ Duolingo merupakan aplikasi pembelajaran bahasa asing berbasis gamifikasi. Berda
 ## 9. Cara Menjalankan & Publikasi Website PHP (`Point 3.4`)
 
 1. **Lokal (Laragon / PHP CLI):** Impor `database.sql` ke phpMyAdmin (buat database `duofree_prd_only`), lalu jalankan `php -S 127.0.0.1:8081 -t prd-only` dan buka `http://127.0.0.1:8081/`.
-2. **Hosting Online (InfinityFree / Cloudflare Tunnel):** Upload isi folder `prd-only/` ke `htdocs/`, impor `database.sql`, sesuaikan kredensial `config/database.php`, lalu perbarui tautan `[TEMPELKAN_URL_HOSTING_PHP_PRD_ONLY]` di bagian atas dokumen ini.
+2. **Hosting Online (InfinityFree):** Upload isi folder `prd-only/` ke `htdocs/prd-only/`, impor `database.sql`, sesuaikan kredensial `config/database.php` (atau env var DB server), sehingga dapat diakses langsung di `https://duofree.infinityfreeapp.com/prd-only/`.

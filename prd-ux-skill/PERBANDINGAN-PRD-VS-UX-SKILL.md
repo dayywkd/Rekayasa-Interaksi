@@ -27,3 +27,11 @@ Dokumen ini membandingkan secara objektif dua implementasi aplikasi PHP + Databa
 Pendekatan **PRD Only** mampu menghasilkan aplikasi yang **berjalan secara fungsional** (seluruh tabel MySQL, kuis, energi, dan mode jeda tersedia), namun meninggalkan banyak **lubang kegunaan (*usability gaps*)** seperti alur ganti audio 2 langkah, ketiadaan tombol batal di kuis pemulihan, *microcopy* yang kaku/bocor jargon PRD, dan minimnya penuntun visual di layar seluler.
 
 Penambahan paket **PRD + UX Skill** menjembatani jurang antara *"sekadar berfungsi"* dan *"siap dipakai dengan nyaman oleh pengguna nyata"*: memangkas jumlah klik pada mitigasi error, menghilangkan kebingungan navigasi seluler, memastikan *anti-dark-pattern* diterapkan secara konsisten di kode maupun UI, serta mempermudah verifikasi kualitas lewat *Acceptance Criteria* yang terukur.
+
+---
+
+## 3. Validasi Kuantitatif Responden (`Google Form`, `n = 5`)
+
+Hasil perbandingan langsung (*A/B testing*) antara **https://duofree.infinityfreeapp.com/prd-only/** dan **https://duofree.infinityfreeapp.com/prd-ux-skill/index.php** melalui Google Form (`https://forms.gle/66JWqtDfxhgTfCK97`, `19 Desember 2026`) kepada `5` responden mahasiswa (`NF`, `RT`, `Angga`, `MD`, `RA`) menunjukkan:
+- **Preferensi Pengguna (`100%`):** Seluruh `5 / 5` responden memilih **Versi PRD + UX Skill** lebih nyaman, jelas, dan mudah dipahami daripada *PRD Only*.
+- **Skor Kepuasan Keseluruhan:** **`4,40 / 5,00` (`88,0%`)** dari 30 penilaian skala Likert (`Q1–Q6`), dengan skor tertinggi pada kemudahan alur awal (`Q1 = 4,80`), kejelasan Tata Bahasa (`Q3 = 4,60`), dan kenyamanan bebas iklan (`Q5 = 4,60`).

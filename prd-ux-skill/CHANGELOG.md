@@ -4,6 +4,13 @@ Catatan kronologis penyusunan spesifikasi UX Skill, implementasi aplikasi **PHP 
 
 ---
 
+## [2.1.1] - 2026-12-19
+### Fixed & Validated
+- Memperbaiki kompatibilitas MySQL shared hosting (InfinityFree): menghapus `CREATE DATABASE` / `USE` dari `database.sql` (menghindari error `#1044`) serta memperbarui `config/database.php` untuk mengeksekusi DDL per-statement, mengecek tabel `user_state`, dan menampilkan pesan diagnostik yang jelas apabila driver database belum terkonfigurasi.
+- Menyinkronkan tautan live aplikasi (`https://duofree.infinityfreeapp.com/prd-ux-skill/index.php`) serta menambahkan ringkasan validasi kuesioner Google Form (`5/5` atau `100%` responden memilih versi **PRD + UX Skill**, skor kepuasan rata-rata `4,40 / 5,00`).
+
+---
+
 ## [2.1.0] - 2026-12-19
 ### Added
 - Paket lengkap 6 dokumen spesifikasi **PRD + UX Skill**: [ACCEPTANCE-CRITERIA.md](./ACCEPTANCE-CRITERIA.md), [AGENTS.md](./AGENTS.md), [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [INTERACTION-SPEC.md](./INTERACTION-SPEC.md), [UX-SPEC.md](./UX-SPEC.md), dan [PERBANDINGAN-PRD-VS-UX-SKILL.md](./PERBANDINGAN-PRD-VS-UX-SKILL.md).

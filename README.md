@@ -14,10 +14,10 @@
 | **Penyusun (UX Researcher)** | Uday Abdul Rozaq Wakid (`NIM: 202310370311272`) |
 | **Mata Kuliah** | Rekayasa Interaksi (UX) — Penilaian Akhir |
 | **Persona Acuan** | Rizky Ramadhan (21 Tahun, Mahasiswa / Pelajar Mandiri Pengguna Akun Gratis) |
-| **Link Website Live (`4.9`)** | https://dayywkd.github.io/Rekayasa-Interaksi/ *(Demo Web App / PWA Aktif; versi PHP+MySQL siap dijalankan di `prd-ux-skill/` & `prd-only/`)* |
-| **Link Github Project PRD (`3.1–3.4`)** | https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/prd-only |
-| **Link Github Project PRD+UX Skill (`4.1–4.10`)** | https://github.com/dayywkd/Rekayasa-Interaksi *(dan folder mandiri [prd-ux-skill/](./prd-ux-skill))* |
-| **Link Pengujian UX (`5.1–5.4`)** | https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/pengujian-ux |
+| **Link Website Live (`4.9`)** | **PHP+MySQL (`PRD+UX Skill`):** https://duofree.infinityfreeapp.com/prd-ux-skill/index.php · **PHP+MySQL (`PRD Only`):** https://duofree.infinityfreeapp.com/prd-only/ · **Demo PWA Statis:** https://dayywkd.github.io/Rekayasa-Interaksi/ |
+| **Link Github Project PRD (`3.1–3.4`)** | https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/prd-only *(Live Web: https://duofree.infinityfreeapp.com/prd-only/)* |
+| **Link Github Project PRD+UX Skill (`4.1–4.10`)** | https://github.com/dayywkd/Rekayasa-Interaksi *(folder mandiri [prd-ux-skill/](./prd-ux-skill); Live Web: https://duofree.infinityfreeapp.com/prd-ux-skill/index.php)* |
+| **Link Pengujian UX (`5.1–5.4`)** | **Bukti Kuesioner (Drive):** https://drive.google.com/drive/folders/1zzxOEH6_mp_nMBTk-SG0FnmoUXaQrXCq?usp=sharing · **Form (`n = 5`):** https://forms.gle/66JWqtDfxhgTfCK97 · **Repositori:** https://github.com/dayywkd/Rekayasa-Interaksi/tree/main/pengujian-ux |
 
 ### Indeks Berkas Wajib di Root Repositori (`Point 4.1 – 4.10`)
 - **[README.md](./README.md) (`4.1`)** — PRD lengkap dalam bentuk `README.md` (halaman ini).

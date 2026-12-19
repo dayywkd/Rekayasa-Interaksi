@@ -18,22 +18,35 @@ function getPrdDb(): PDO
     $mysqlUser = getenv('DB_USER') ?: 'root';
     $mysqlPass = getenv('DB_PASS') ?: '';
 
+    $mysqlError = null;
     if ($driverPref === 'mysql' || ($driverPref === 'auto' && extension_loaded('pdo_mysql'))) {
         try {
             $dsn = "mysql:host={$mysqlHost};port={$mysqlPort};dbname={$mysqlDb};charset=utf8mb4";
             $pdo = new PDO($dsn, $mysqlUser, $mysqlPass, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_TIMEOUT => 2,
+                PDO::ATTR_TIMEOUT => 3,
             ]);
             ensureSeededPrd($pdo, 'mysql');
             return $pdo;
         } catch (Throwable $e) {
-            if ($driverPref === 'mysql') {
-                throw $e;
+            $mysqlError = $e->getMessage();
+            if ($driverPref === 'mysql' || !extension_loaded('pdo_sqlite')) {
+                http_response_code(500);
+                echo '<div style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:20px;border:2px solid #dc2626;border-radius:8px;background:#fef2f2;color:#7f1d1d;">';
+                echo '<h2>Koneksi Database MySQL Gagal</h2>';
+                echo '<p>Periksa pengaturan <code>$mysqlHost</code>, <code>$mysqlDb</code>, <code>$mysqlUser</code>, dan <code>$mysqlPass</code> di <code>prd-only/config/database.php</code>.</p>';
+                echo '<p><strong>Detail:</strong> ' . htmlspecialchars($mysqlError, ENT_QUOTES, 'UTF-8') . '</p>';
+                echo '</div>';
+                exit;
             }
-            // Fallback ke SQLite jika daemon MySQL belum dijalankan
+            // Fallback ke SQLite jika daemon MySQL lokal belum dijalankan
         }
+    }
+
+    if (!extension_loaded('pdo_sqlite')) {
+        http_response_code(500);
+        exit('Driver PDO MySQL dan SQLite tidak tersedia di server ini.');
     }
 
     $sqliteDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'database';
@@ -51,9 +64,12 @@ function getPrdDb(): PDO
 
 function ensureSeededPrd(PDO $pdo, string $driver): void
 {
+    if ($driver === 'mysql' && $pdo->query("SHOW TABLES LIKE 'user_state'")->fetchColumn()) {
+        return;
+    }
     $autoInc = $driver === 'mysql' ? 'INT AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
-    $pdo->exec("
-        CREATE TABLE IF NOT EXISTS user_state (
+    $ddlStatements = [
+        "CREATE TABLE IF NOT EXISTS user_state (
             id INTEGER PRIMARY KEY,
             name TEXT NOT NULL,
             xp INTEGER NOT NULL,
@@ -75,8 +91,8 @@ function ensureSeededPrd(PDO $pdo, string $driver): void
             active_correct_count INTEGER NOT NULL DEFAULT 0,
             active_attempts_count INTEGER NOT NULL DEFAULT 0,
             replaced_question_ids TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS units (
+        )",
+        "CREATE TABLE IF NOT EXISTS units (
             id INTEGER PRIMARY KEY,
             section_label TEXT NOT NULL,
             title TEXT NOT NULL,
@@ -85,16 +101,16 @@ function ensureSeededPrd(PDO $pdo, string $driver): void
             grammar_rule_basic TEXT NOT NULL,
             grammar_rule_singular TEXT NOT NULL,
             grammar_tip TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS lessons (
+        )",
+        "CREATE TABLE IF NOT EXISTS lessons (
             id INTEGER PRIMARY KEY,
             unit_id INTEGER NOT NULL,
             order_no INTEGER NOT NULL,
             title TEXT NOT NULL,
             subtitle TEXT NOT NULL,
             xp_reward INTEGER NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS questions (
+        )",
+        "CREATE TABLE IF NOT EXISTS questions (
             id INTEGER PRIMARY KEY,
             lesson_id INTEGER NOT NULL,
             order_no INTEGER NOT NULL,
@@ -108,8 +124,8 @@ function ensureSeededPrd(PDO $pdo, string $driver): void
             fallback_options_json TEXT NULL,
             fallback_correct_index INTEGER NULL,
             fallback_explanation TEXT NULL
-        );
-        CREATE TABLE IF NOT EXISTS mistakes (
+        )",
+        "CREATE TABLE IF NOT EXISTS mistakes (
             id {$autoInc},
             unit_title TEXT NOT NULL,
             prompt TEXT NOT NULL,
@@ -117,15 +133,18 @@ function ensureSeededPrd(PDO $pdo, string $driver): void
             correct_answer TEXT NOT NULL,
             explanation TEXT NOT NULL,
             created_at TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS streak_pauses (
+        )",
+        "CREATE TABLE IF NOT EXISTS streak_pauses (
             id {$autoInc},
             days INTEGER NOT NULL,
             reason TEXT NOT NULL,
             pause_until TEXT NOT NULL,
             created_at TEXT NOT NULL
-        );
-    ");
+        )"
+    ];
+    foreach ($ddlStatements as $ddl) {
+        $pdo->exec($ddl);
+    }
 
     $userCount = (int) $pdo->query('SELECT COUNT(*) FROM user_state WHERE id = 1')->fetchColumn();
     if ($userCount === 0) {

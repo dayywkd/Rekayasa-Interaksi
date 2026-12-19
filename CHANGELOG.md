@@ -4,6 +4,14 @@ Catatan kronologis perubahan dokumen PRD, rancangan wireframe, dan prototipe int
 
 ---
 
+## [2.2.2] - 2026-12-19
+### Changed & Added
+- Memperbarui [Worksheet13_UsabilityTesting.md](./Worksheet13_UsabilityTesting.md), `scripts/build_ws13_docx.mjs`, dan `202310370311272_UdayAbdulRozaqWakid_Worksheet13_UsabilityTesting.docx` dengan mempertahankan 3 tautan utama pengumpulan (live PHP *PRD Only*, live PHP *PRD + UX Skill*, dan folder Google Drive Bukti Kuesioner) beserta tautan repositori GitHub.
+- Memasukkan rekapitulasi dan analisa hasil kuesioner Google Form nyata (`n = 5` mahasiswa: `NF`, `RT`, `Angga`, `MD`, `RA`) ke Worksheet 13 serta menyinkronkan seluruh berkas di [`pengujian-ux/`](./pengujian-ux) (`01_Kuesioner_Usability_DuoFree.md/.docx`, `02_Bukti_Penyebaran_Kuesioner/`, `03_Analisa_Hasil_Kuesioner.md/.docx`, dan `04_Analisa_UX_Tugas_Akhir.md`): skor kepuasan rata-rata **`4,40 / 5,00` (`88,0%`)** dan **`5 / 5` (`100%`)** responden memilih **Versi PRD + UX Skill**.
+- Memperbarui `README.md`, `prd-only/README.md`, dan `prd-ux-skill/README.md` dengan tautan web live PHP serta Google Drive & Google Form, serta menyertakan perbaikan kompatibilitas MySQL shared hosting (`database.sql` & `config/database.php` di `prd-only/` dan `prd-ux-skill/`).
+
+---
+
 ## [2.2.1] - 2026-12-19
 ### Changed
 - Memindahkan **PRD v1.1 lengkap** langsung ke root [README.md](./README.md) serta melengkapi PRD penuh di `prd-only/README.md` dan `prd-ux-skill/README.md`.

@@ -118,7 +118,8 @@ function writeSimpleDocx(outPath, bodyArr) {
 const kuesionerBody = [
   h1('KUESIONER PENGUJIAN USABILITY & UX — APLIKASI DUOFREE'),
   p(run('Mata Kuliah: Rekayasa Interaksi (UX) | Peneliti: Uday Abdul Rozaq Wakid (NIM: 202310370311272)', { size: 9.5, color: '475569' })),
-  p(run('Petunjuk: Mohon coba Aplikasi DuoFree terlebih dahulu selama 3–5 menit, lalu lingkari / beri tanda centang (✓) angka 1 s.d. 5 (1 = Sangat Tidak Setuju, 2 = Tidak Setuju, 3 = Netral, 4 = Setuju, 5 = Sangat Setuju).', { italic: true, size: 9.5 })),
+  p(run('Tautan Google Form Ringkas Aktif (n = 5): https://forms.gle/66JWqtDfxhgTfCK97 | Aplikasi Uji: https://duofree.infinityfreeapp.com/prd-only/ & https://duofree.infinityfreeapp.com/prd-ux-skill/index.php', { bold: true, size: 9, color: '0F172A' })),
+  p(run('Petunjuk: Responden diminta mencoba kedua versi Aplikasi DuoFree terlebih dahulu selama 3–5 menit, lalu memberi skor 1 s.d. 5 (1 = Sangat Tidak Setuju/Sulit, 5 = Sangat Setuju/Mudah). Di bawah ini tersaji instrumen akademik lengkap (10 butir SUS + 5 butir UX + Perbandingan A/B) yang dipadatkan menjadi 6 indikator utama Q1–Q6 + A/B + 2 isian terbuka di Google Form.', { italic: true, size: 9.5 })),
   h2('Bagian A — Identitas Responden'),
   p(run('• Nama / Inisial: _____________________________________   • Usia / Pekerjaan: ________________________', { size: 10 })),
   p(run('• Pernah memakai Duolingo Akun Gratis? [  ] Ya   [  ] Tidak   • Tanggal Pengisian: ____ / ____ / 2026', { size: 10 })),
@@ -158,39 +159,54 @@ const kuesionerBody = [
 ];
 writeSimpleDocx(path.join(OUT_DIR, '01_Kuesioner_Usability_DuoFree.docx'), kuesionerBody);
 
-// 2. ANALISA HASIL KUESIONER DOCX TEMPLATE (5.3)
+// 2. ANALISA HASIL KUESIONER DOCX (5.3 — DATA ASLI GOOGLE FORM)
 const analisaBody = [
   h1('ANALISA HASIL KUESIONER USABILITY & UX — DUOFREE'),
   p(run('Peneliti: Uday Abdul Rozaq Wakid (NIM: 202310370311272) | Mata Kuliah: Rekayasa Interaksi (UX)', { size: 9.5, color: '475569' })),
-  p(run('Rumus System Usability Scale (SUS): Skor Responden = ((S1+S3+S5+S7+S9 - 5) + (25 - (S2+S4+S6+S8+S10))) × 2.5', { bold: true, size: 9.5, color: '1E293B' })),
-  h2('1. Rekapitulasi Skor SUS Responden (Siap Diisi Setelah Sebar Kuesioner)'),
+  p(run('Google Form: https://forms.gle/66JWqtDfxhgTfCK97 | Folder Bukti Drive: https://drive.google.com/drive/folders/1zzxOEH6_mp_nMBTk-SG0FnmoUXaQrXCq?usp=sharing', { bold: true, size: 9, color: '1E293B' })),
+  p(run('Objek Uji: PRD Only (duofree.infinityfreeapp.com/prd-only/) vs PRD + UX Skill (duofree.infinityfreeapp.com/prd-ux-skill/index.php)', { size: 9, color: '334155' })),
+  h2('1. Rekapitulasi Jawaban Mentah Responden (19 Desember 2026, n = 5)'),
   makeTable(
-    ['Resp.', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'Skor SUS'],
+    ['Resp.', 'Waktu Isi', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Rata2', 'Pilihan Terbaik'],
     [
-      ['R1', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'],
-      ['R2', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'],
-      ['R3', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'],
-      ['R4', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'],
-      ['R5', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'],
-      ['Rata2', '', '', '', '', '', '', '', '', '', '', '[Skor / Grade]']
+      ['R1: NF\n(Mahasiswa)', '12/19 08:37:11', '4', '3', '4', '5', '4', '4', '4,00', 'Versi PRD + UX Skill'],
+      ['R2: RT\n(Mahasiswa)', '12/19 08:38:01', '5', '3', '4', '2', '5', '5', '4,00', 'Versi PRD + UX Skill'],
+      ['R3: Angga\n(Mahasiswa)', '12/19 08:39:08', '5', '4', '5', '5', '5', '4', '4,67', 'Versi PRD + UX Skill'],
+      ['R4: MD\n(Mahasiswa)', '12/19 08:39:43', '5', '4', '5', '5', '4', '4', '4,50', 'Versi PRD + UX Skill'],
+      ['R5: RA\n(Mahasiswa)', '12/19 08:40:49', '5', '4', '5', '5', '5', '5', '4,83', 'Versi PRD + UX Skill'],
+      ['Rata-Rata', 'n = 5 Resp.', '4,80', '3,60', '4,60', '4,40', '4,60', '4,40', '4,40', '5 / 5 (100%) PRD+UX Skill']
     ],
-    [950, 680, 680, 680, 680, 680, 680, 680, 680, 680, 680, 1480]
+    [1100, 1450, 560, 560, 560, 560, 560, 560, 840, 3156]
   ),
-  h2('2. Rekapitulasi Skor Fitur UX-01 s.d. UX-05 & Perbandingan A/B'),
+  h2('2. Masukan Terbuka Responden (Kendala & Saran Perbaikan)'),
   makeTable(
-    ['Aspek / Pertanyaan', 'R1', 'R2', 'R3', 'Rata-Rata', 'Interpretasi Hasil'],
+    ['Responden', 'Kendala / Kebingungan', 'Saran Perbaikan'],
     [
-      ['UX-01 (Pemulihan Energi +2)', '-', '-', '-', '-', '[Isi interpretasi dari responden]'],
-      ['UX-02 (Grammar Notes & Koreksi)', '-', '-', '-', '-', '[Isi interpretasi dari responden]'],
-      ['UX-03 (Mode Jeda Streak)', '-', '-', '-', '-', '[Isi interpretasi dari responden]'],
-      ['UX-04 (Bebas Pop-up Iklan)', '-', '-', '-', '-', '[Isi interpretasi dari responden]'],
-      ['UX-05 (Audio Fallback & Cache)', '-', '-', '-', '-', '[Isi interpretasi dari responden]'],
-      ['Preferensi PRD+UX Skill vs PRD Only', '-', '-', '-', '-', '[Mis. X dari Y memilih PRD+UX Skill]']
+      ['R1 — NF (Mahasiswa)', 'tidak ada', 'sudah bagus'],
+      ['R2 — RT (Mahasiswa)', 'semua tombol sudah sesuai', 'sudah cukup menurut saya'],
+      ['R3 — Angga (Mahasiswa)', 'sudah sesuai semua tidak ada yang membuat saya bingung', 'semua fitur sudah sesuai tidak perlu ada perbaikan'],
+      ['R4 — MD (Mahasiswa)', 'tidak ada', '-'],
+      ['R5 — RA (Mahasiswa)', '-', '-']
     ],
-    [2900, 650, 650, 650, 1100, 3956]
+    [1900, 4000, 4006]
   ),
-  h2('3. Kesimpulan & Keterkaitan dengan Uji Blind Walkthrough U1–U5'),
-  p(run('• Temuan kuesioner responden manusia di atas melengkapi hasil Blind Browser Evaluation (U1–U5) pada file 04_Analisa_UX_Tugas_Akhir.md dan Worksheet 13.', { size: 10 })),
-  p(run('• Lampirkan foto/scan lembar pengisian serta screenshot Google Form ke folder 02_Bukti_Penyebaran_Kuesioner.', { size: 10 }))
+  h2('3. Rekapitulasi Skor per Indikator Kuesioner (Q1–Q6) & Interpretasi'),
+  makeTable(
+    ['Kode & Indikator Penilaian', 'NF', 'RT', 'Angga', 'MD', 'RA', 'Rata-Rata & (%)'],
+    [
+      ['Q1. Alur & tombol utama mudah dipahami sejak awal', '4', '5', '5', '5', '5', '4,80 (96,0%)'],
+      ['Q2. Kemudahan menemukan Pulihkan Energi (UX-01)', '3', '3', '4', '4', '4', '3,60 (72,0%)'],
+      ['Q3. Kejelasan Catatan Tata Bahasa & koreksi (UX-02)', '4', '4', '5', '5', '5', '4,60 (92,0%)'],
+      ['Q4. Kebermanfaatan Mode Jeda Streak (UX-03)', '5', '2', '5', '5', '5', '4,40 (88,0%)'],
+      ['Q5. Kenyamanan bebas pop-up & tutup promo (UX-04)', '4', '5', '5', '4', '5', '4,60 (92,0%)'],
+      ['Q6. Bantuan Ganti Audio & Ulasan Kesalahan (UX-05)', '4', '5', '4', '4', '5', '4,40 (88,0%)'],
+      ['Total Rata-Rata (30 Penilaian Likert) & A/B Test', '4,00', '4,00', '4,67', '4,50', '4,83', '4,40 / 5,00 (88,0%)']
+    ],
+    [4306, 750, 750, 850, 750, 750, 1750]
+  ),
+  h2('4. Kesimpulan & Keterkaitan dengan Uji Blind Walkthrough (U1–U5)'),
+  p(run('• Dominasi Versi PRD + UX Skill (100%): Seluruh 5 responden Google Form memilih Versi PRD + UX Skill dibanding PRD Only, dengan skor kepuasan keseluruhan 4,40 / 5,00 (88,0%).', { size: 10 })),
+  p(run('• Validasi Silang Temuan UX-01 (Q2 = 3,60): Skor terendah kuesioner berada pada Q2 (NF=3, RT=3), memvalidasi temuan Blind Evaluation (U1–U4) bahwa akses Pulihkan Energi membutuhkan penanda visual lebih jelas di beranda/seluler.', { size: 10 })),
+  p(run('• Masukan Lanjutan UX-03 (Q4 = 4,40): Responden RT memberi nilai 2 pada kejelasan Mode Jeda Streak meski 4 responden lain memberi nilai 5, sehingga penjelas kontekstual fitur jeda masih relevan ditingkatkan di beranda.', { size: 10 }))
 ];
 writeSimpleDocx(path.join(OUT_DIR, '03_Analisa_Hasil_Kuesioner.docx'), analisaBody);

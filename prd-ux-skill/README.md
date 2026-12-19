@@ -13,7 +13,7 @@
 | **Penyusun** | Uday Abdul Rozaq Wakid (`NIM: 202310370311272`) |
 | **Mata Kuliah** | Rekayasa Interaksi (UX) — Penilaian Akhir |
 | **Persona Acuan** | Rizky Ramadhan (21 Tahun, Mahasiswa / Pelajar Mandiri Pengguna Akun Gratis) |
-| **Link Website (`4.9`)** | Demo Live: https://dayywkd.github.io/Rekayasa-Interaksi/ · Lokal PHP+SQL: `php -S 127.0.0.1:8082 -t prd-ux-skill` · Hosting PHP: `[TEMPELKAN_URL_HOSTING_PHP_PRD_UX_SKILL]` |
+| **Link Website (`4.9`)** | **Online PHP Hosting (InfinityFree):** https://duofree.infinityfreeapp.com/prd-ux-skill/index.php · Demo Live: https://dayywkd.github.io/Rekayasa-Interaksi/ · Lokal PHP+SQL: `php -S 127.0.0.1:8082 -t prd-ux-skill` |
 
 ### Berkas Wajib (`Point 4.1 – 4.10`)
 - **[README.md](./README.md) (`4.1`)** — PRD lengkap (`v1.1`) dalam bentuk `README.md`.
@@ -95,4 +95,4 @@ Detail lengkap ada di **[PERBANDINGAN-PRD-VS-UX-SKILL.md](./PERBANDINGAN-PRD-VS-
 php -S 127.0.0.1:8082 -t prd-ux-skill
 php prd-ux-skill/tests/ux_acceptance_test.php
 ```
-Untuk *deployment* online permanen, impor `database.sql` ke MySQL hosting (mis. InfinityFree), sesuaikan kredensial `config/database.php`, lalu unggah folder `prd-ux-skill/` ke `htdocs/`.
+Aplikasi telah di-*deploy* secara live di **https://duofree.infinityfreeapp.com/prd-ux-skill/index.php** dengan mengimpor `database.sql` ke MySQL InfinityFree, menyesuaikan kredensial `config/database.php` di server hosting, dan mengunggah isi folder `prd-ux-skill/` ke `htdocs/prd-ux-skill/`.

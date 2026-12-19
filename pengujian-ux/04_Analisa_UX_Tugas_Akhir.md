@@ -29,7 +29,18 @@ Pengujian buta (*blind walkthrough* tanpa petunjuk letak tombol) terhadap aplika
 
 ---
 
-## 3. Dampak Iterasi Perbaikan (`v2.1.0`) & Nilai Tambah *PRD + UX Skill*
+## 3. Validasi Kuantitatif Kuesioner Responden (Google Form, `n = 5`)
+
+Selain *blind walkthrough* oleh 5 evaluator (`U1–U5`), dilakukan pula evaluasi komparatif langsung via Google Form (`https://forms.gle/66JWqtDfxhgTfCK97`) terhadap aplikasi live **PRD Only** (`https://duofree.infinityfreeapp.com/prd-only/`) dan **PRD + UX Skill** (`https://duofree.infinityfreeapp.com/prd-ux-skill/index.php`) dengan **5 responden mahasiswa (`NF`, `RT`, `Angga`, `MD`, `RA`)** pada **19 Desember 2026**:
+- **Preferensi A/B:** **`5 / 5` responden (`100%`)** memilih **Versi PRD + UX Skill** lebih mudah, jelas, dan nyaman dipakai.
+- **Skor Rata-Rata Keseluruhan:** **`4,40 / 5,00` (`88,0%`)** dari 30 penilaian skala Likert (`Q1–Q6`):
+  - **Tertinggi:** `Q1` kemudahan pemahaman awal (**`4,80`** / `96%`), disusul `Q3` Catatan Tata Bahasa & koreksi (**`4,60`** / `92%`) dan `Q5` bebas pop-up iklan (**`4,60`** / `92%`).
+  - **Menengah:** `Q4` Mode Jeda Streak (**`4,40`** — 4 responden memberi nilai `5`, sedangkan `RT` memberi `2`) dan `Q6` fallback audio + Ulasan Kesalahan (**`4,40`**).
+  - **Terendah:** `Q2` kemudahan menemukan **Pulihkan Energi (`UX-01`)** memperoleh **`3,60 / 5,00`** (`72%`), mengonfirmasi secara kuantitatif temuan *blind test* `U1–U4` terkait perlunya petunjuk visual pengisian energi yang lebih menonjol.
+
+---
+
+## 4. Dampak Iterasi Perbaikan (`v2.1.0`) & Nilai Tambah *PRD + UX Skill*
 
 Seluruh temuan **P1–P3** tersebut langsung diperbaiki dan diimplementasikan baik pada aplikasi **React/Vite** (`app/`) maupun versi **PHP + Database** di repositori **`prd-ux-skill/`**:
 - **Penurunan Hambatan Interaksi:** Pergantian soal audio kini **1 klik langsung** (pangkas 50% interaksi dibanding versi `prd-only/`), tombol `Periksa Jawaban` terkunci (`disabled`) sebelum memilih opsi untuk mencegah klik kosong, dan banner isi ulang energi tampil langsung di Beranda versi seluler.

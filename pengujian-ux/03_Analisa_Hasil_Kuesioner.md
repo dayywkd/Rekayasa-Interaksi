@@ -1,56 +1,43 @@
 # Analisa Hasil Kuesioner (`Point 5.3`)
 
 **Peneliti:** Uday Abdul Rozaq Wakid (`NIM: 202310370311272`)
-**Instrumen:** [`01_Kuesioner_Usability_DuoFree.md`](./01_Kuesioner_Usability_DuoFree.md) (10 Butir SUS + 5 Butir UX-01..UX-05 + Perbandingan A/B)
-
-> **Catatan Pengisian:** Setelah Anda menyebarkan kuesioner di `5.1` dan mengunggah foto/scan bukti di `5.2`, masukkan jawaban angka `1–5` tiap responden ke tabel di bawah dan hitung nilai akhirnya menggunakan rumus standar SUS.
-
----
-
-## 1. Rumus Perhitungan Skor SUS (*System Usability Scale*)
-
-Untuk setiap responden:
-- **Item Ganjil (`S1, S3, S5, S7, S9`):** `Kontribusi = Nilai Jawaban − 1`
-- **Item Genap (`S2, S4, S6, S8, S10`):** `Kontribusi = 5 − Nilai Jawaban`
-- **Skor SUS Responden:** `(Jumlah Seluruh Kontribusi S1..S10) × 2.5` (Rentang `0 – 100`)
-- **Rata-Rata Skor SUS:** `Total Skor SUS Semua Responden ÷ Jumlah Responden`
+**Instrumen Google Form:** [`01_Kuesioner_Usability_DuoFree.md`](./01_Kuesioner_Usability_DuoFree.md) — https://forms.gle/66JWqtDfxhgTfCK97 (`6` indikator Likert `Q1–Q6` + perbandingan A/B + `2` pertanyaan terbuka)
+**Bukti & Rekap Spreadsheet:** https://drive.google.com/drive/folders/1zzxOEH6_mp_nMBTk-SG0FnmoUXaQrXCq?usp=sharing
+**Aplikasi Uji:** *PRD Only* (`https://duofree.infinityfreeapp.com/prd-only/`) vs *PRD + UX Skill* (`https://duofree.infinityfreeapp.com/prd-ux-skill/index.php`)
 
 ---
 
-## 2. Tabulasi Skor SUS per Responden (*Siap Diisi*)
+## 1. Tabulasi Jawaban Mentah Responden (`19 Desember 2026`, `n = 5`)
 
-| Responden | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | S10 | Skor SUS `(0–100)` | Kategori |
+| Responden | Nama & Peran | Waktu Isi | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Rata-Rata Pribadi | Pilihan Versi Terbaik | Kendala / Kebingungan | Saran Perbaikan |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **R1** *(isi nama/inisial)* | - | - | - | - | - | - | - | - | - | - | `= ((S1-1)+(5-S2)+...)×2.5` | *(isi)* |
-| **R2** | - | - | - | - | - | - | - | - | - | - | `-` | `-` |
-| **R3** | - | - | - | - | - | - | - | - | - | - | `-` | `-` |
-| **R4** *(opsional)* | - | - | - | - | - | - | - | - | - | - | `-` | `-` |
-| **R5** *(opsional)* | - | - | - | - | - | - | - | - | - | - | `-` | `-` |
-| **Rata-Rata Akhir SUS** | | | | | | | | | | | **`[ISI RATA-RATA]`** | **`[Grade]`** |
-
-### Panduan Interpretasi Skor SUS (*Bangor et al.*)
-- **Skor ≥ 80,3 (`Grade A — Excellent`)**: Sangat layak dan siap digunakan tanpa hambatan berarti.
-- **Skor 68,0 – 80,2 (`Grade B — Good`)**: Kegunaan baik (memenuhi ambang batas industri **68**), butuh perbaikan minor.
-- **Skor 51,0 – 67,9 (`Grade C — Marginal/OK`)**: Membutuhkan perbaikan desain prioritas P1–P2.
-- **Skor < 51,0 (`Grade D/F — Poor`)**: Terdapat kendala usability kritis yang harus segera dirombak.
+| **R1** | `NF` (`Mahasiswa`) | `12/19/2026 08:37:11` | 4 | 3 | 4 | 5 | 4 | 4 | **4,00** | Versi PRD + UX Skill | tidak ada | sudah bagus |
+| **R2** | `RT` (`Mahasiswa`) | `12/19/2026 08:38:01` | 5 | 3 | 4 | 2 | 5 | 5 | **4,00** | Versi PRD + UX Skill | semua tombol sudah sesuai | sudah cukup menurut saya |
+| **R3** | `Angga` (`Mahasiswa`) | `12/19/2026 08:39:08` | 5 | 4 | 5 | 5 | 5 | 4 | **4,67** | Versi PRD + UX Skill | sudah sesuai semua tidak ada yang membuat saya bingung | semua fitur sudah sesuai tidak perlu ada perbaikan |
+| **R4** | `MD` (`Mahasiswa`) | `12/19/2026 08:39:43` | 5 | 4 | 5 | 5 | 4 | 4 | **4,50** | Versi PRD + UX Skill | tidak ada | - |
+| **R5** | `RA` (`Mahasiswa`) | `12/19/2026 08:40:49` | 5 | 4 | 5 | 5 | 5 | 5 | **4,83** | Versi PRD + UX Skill | - | - |
 
 ---
 
-## 3. Rekapitulasi Evaluasi Fitur UX (`UX-01` – `UX-05`)
+## 2. Rekapitulasi Skor per Indikator (`Q1` – `Q6`)
 
-| Kode Fitur | Pernyataan yang Dinilai | R1 | R2 | R3 | Rata-Rata `(1–5)` | Kesimpulan Singkat |
+| Kode Butir | Aspek yang Dinilai | Skor (`NF, RT, Angga, MD, RA`) | Total | Rata-Rata `(1–5)` | Persentase | Interpretasi Hasil |
 |---|---|---|---|---|---|---|
-| **UX-01** | Kemudahan Pemulihan Energi Instan (+2) | - | - | - | `-` | *(mis. Sangat terbantu tidak perlu menunggu)* |
-| **UX-02** | Manfaat Catatan Tata Bahasa & Koreksi 2 Kalimat | - | - | - | `-` | *(isi sesuai masukan responden)* |
-| **UX-03** | Ketenangan Mode Jeda Streak (1–3 Hari) | - | - | - | `-` | *(isi sesuai masukan responden)* |
-| **UX-04** | Kebersihan dari Pop-up Iklan & Tombol Tutup Promo | - | - | - | `-` | *(isi sesuai masukan responden)* |
-| **UX-05** | Kemudahan Ganti Soal Audio ke Teks & Kelola Cache | - | - | - | `-` | *(isi sesuai masukan responden)* |
+| **Q1** | Alur & tombol utama mudah dipahami sejak awal | `4, 5, 5, 5, 5` | `24` | **4,80** | **96,0%** | Sangat Baik — Navigasi beranda & struktur visual mudah dicerna responden baru. |
+| **Q2 (`UX-01`)** | Kemudahan menemukan **Pulihkan Energi (+2)** | `3, 3, 4, 4, 4` | `18` | **3,60** | **72,0%** | Cukup Baik *(skor terendah)* — `NF` dan `RT` memberi nilai `3`; selaras dengan temuan *blind test* U1–U4 bahwa akses isi ulang energi butuh penanda lebih menonjol. |
+| **Q3 (`UX-02`)** | Kejelasan **Catatan Tata Bahasa** & koreksi singkat | `4, 4, 5, 5, 5` | `23` | **4,60** | **92,0%** | Sangat Baik — Penjelasan singkat saat menjawab membantu pemahaman konsep. |
+| **Q4 (`UX-03`)** | Kebermanfaatan **Mode Jeda Streak (1–3 Hari)** | `5, 2, 5, 5, 5` | `22` | **4,40** | **88,0%** | Baik — `4/5` responden memberi nilai maksimal `5`, sedangkan `RT` memberi `2` (perlu label kontekstual lebih jelas agar tujuan Jeda Streak langsung terbaca). |
+| **Q5 (`UX-04`)** | Kenyamanan bebas pop-up iklan & tutup promo jelas | `4, 5, 5, 4, 5` | `23` | **4,60** | **92,0%** | Sangat Baik — Ketiadaan interupsi iklan dinilai positif oleh seluruh responden. |
+| **Q6 (`UX-05`)** | Bantuan **Ganti Soal Audio ke Teks** & Ulasan Kesalahan | `4, 5, 4, 4, 5` | `22` | **4,40** | **88,0%** | Baik — Fallback 1-klik ke soal teks dinilai fungsional dan adil. |
+| **Keseluruhan** | **Total 30 Penilaian Likert (`5 × 6`)** | — | **`132`** | **`4,40 / 5,00`** | **`88,0%`** | **Sangat Layak (Kategori Puas Tinggi) dengan catatan perbaikan terfokus pada Q2 & penjelas Q4.** |
 
 ---
 
-## 4. Hasil Uji Perbandingan A/B (*PRD Only* vs *PRD + UX Skill*)
+## 3. Hasil Uji Perbandingan A/B (*PRD Only* vs *PRD + UX Skill*)
 
-- **Memilih Versi *PRD Only*:** `[  ] orang ( __% )`
-- **Memilih Versi *PRD + UX Skill*:** `[  ] orang ( __% )`
-- **Memilih Sama Saja:** `[  ] orang ( __% )`
-- **Rangkuman Alasan Responden:** `[Salin alasan utama dari Bagian D.2 & Bagian E kuesioner responden di sini]`
+- **Memilih Versi *PRD Only*:** `0` orang (`0%`)
+- **Memilih Versi *PRD + UX Skill*:** **`5` orang (`100%`)** — (`NF`, `RT`, `Angga`, `MD`, `RA`)
+- **Memilih Sama Saja:** `0` orang (`0%`)
+- **Keterkaitan dengan *Blind Usability Testing* (`U1–U5`):**
+  1. Seluruh responden manusia sepakat **100%** memilih **Versi PRD + UX Skill**, menguatkan hasil audit UI & *acceptance test* bahwa hierarki 3-kolom, tombol 3D taktil, kartu Tata Bahasa, serta fallback audio 1-klik pada `prd-ux-skill/` jauh mengungguli antarmuka *baseline* `prd-only/`.
+  2. Skor terendah pada **Q2 (`3,60`)** dan anomali nilai `2` pada **Q4 dari responden `RT`** membuktikan kesesuaian data kuesioner dengan observasi kualitatif `U1–U5`: *discoverability* fitur pendukung (**Pulihkan Energi** & **Mode Jeda Streak**) tetap menjadi area paling krusial untuk diperjelas penanda visualnya di Beranda dan layar Seluler.
