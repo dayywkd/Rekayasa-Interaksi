@@ -1,89 +1,98 @@
-# PRODUCT REQUIREMENTS DOCUMENT (PRD) — DuoFree (PRD + UX Skill)
+# PRODUCT REQUIREMENTS DOCUMENT (PRD) — DuoFree (Project PRD + UX Skill)
 ## Optimalisasi Pengalaman Pengguna (UX) Duolingo — Segmen Akun Gratis
-*Mekanika Gamifikasi Manusiawi, Scaffolding Tata Bahasa, & Desain High-Fidelity Bebas Hambatan*
+*Redesain Mekanika Gamifikasi, Scaffolding Tata Bahasa, & Desain High-Fidelity Bebas Hambatan*
 
 ---
 
-## Informasi Proyek & Indeks Dokumen (`Point 4.1 – 4.10`)
+## Informasi Proyek & Indeks Spesifikasi (`Point 4.1 – 4.10`)
 
 | Atribut | Keterangan |
 |---|---|
+| **Judul Produk / Fitur** | Redesain Mekanika Gamifikasi, Scaffolding Tata Bahasa, dan Kenyamanan Sesi Belajar Duolingo (Segmen Akun Gratis) |
+| **Versi Dokumen PRD** | **v1.1** + **UX Skill v2.2.1** *(Tervalidasi & Diperbaiki via Blind Usability Test Worksheet 13)* |
 | **Penyusun** | Uday Abdul Rozaq Wakid (`NIM: 202310370311272`) |
 | **Mata Kuliah** | Rekayasa Interaksi (UX) — Penilaian Akhir |
-| **Versi PRD & Iterasi** | **PRD v1.1** + **UX Skill v2.1.0** *(Terverifikasi & Diperbaiki via Blind Usability Test WS 13)* |
-| **Stack Proyek (`4.8`)** | **PHP 8 + Database MySQL/PDO (`database.sql`)** + CSS Design System Duolingo + Audio/JS Helper |
-| **Link Website Live (`4.9`)** | `[TEMPELKAN_URL_HOSTING_PHP_PRD_UX_SKILL]` *(Lokal via Laragon: `http://localhost/Rekayasa-Interaksi/prd-ux-skill/` atau `php -S 127.0.0.1:8082 -t prd-ux-skill`; Demo UI Statis: `https://dayywkd.github.io/Rekayasa-Interaksi/`)* |
+| **Persona Acuan** | Rizky Ramadhan (21 Tahun, Mahasiswa / Pelajar Mandiri Pengguna Akun Gratis) |
+| **Link Website (`4.9`)** | Demo Live: https://dayywkd.github.io/Rekayasa-Interaksi/ · Lokal PHP+SQL: `php -S 127.0.0.1:8082 -t prd-ux-skill` · Hosting PHP: `[TEMPELKAN_URL_HOSTING_PHP_PRD_UX_SKILL]` |
 
-### Daftar Dokumen Spesifikasi Proyek PRD + UX Skill
-- **[README.md](./README.md) (`4.1`)** — Product Requirements Document (`PRD v1.1`), Arsitektur, & Tautan Live.
-- **[CHANGELOG.md](./CHANGELOG.md) (`4.2`)** — Riwayat perubahan dari baseline PRD hingga iterasi perbaikan Worksheet 13.
-- **[ACCEPTANCE-CRITERIA.md](./ACCEPTANCE-CRITERIA.md) (`4.3`)** — Kriteria penerimaan terukur (`US-01`–`US-05`, `TC-01`–`TC-07`, & P1–P3 Usability Fix).
-- **[AGENTS.md](./AGENTS.md) (`4.4`)** — Panduan arsitektur, *UX Guardrails*, & aturan pengerjaan agen AI / developer.
-- **[DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md) (`4.5`)** — Token warna Duolingo, tipografi, komponen tombol 3D, *layout* 3-kolom desktop + mobile, dan SVG maskot.
-- **[INTERACTION-SPEC.md](./INTERACTION-SPEC.md) (`4.6`)** — Alur interaksi 6 layar, *state machine*, mitigasi audio **1-klik**, & logika transisi soal tanpa hilang progres.
-- **[UX-SPEC.md](./UX-SPEC.md) (`4.7`)** — Spesifikasi kebutuhan psikologis UX (`UX-01`–`UX-05`), *anti-dark-pattern*, dan *copywriting* ramah pelajar.
-- **[PERBANDINGAN-PRD-VS-UX-SKILL.md](./PERBANDINGAN-PRD-VS-UX-SKILL.md) (`4.10`)** — Tabel & analisa komparasi nyata antara **Project PRD Only (`prd-only/`)** dan **Project PRD + UX Skill (`prd-ux-skill/`)**.
-
----
-
-## 1. Ringkasan Eksekutif & Latar Belakang Masalah (*Executive Summary*)
-
-Berdasarkan observasi ulasan pengguna akun gratis Duolingo (Worksheet 5, **U1–U5**) dan pemetaan *User Journey Map* (Worksheet 7), pengguna akun gratis menghadapi lima kendala utama:
-1. **Pemutusan Sesi Sepihak Akibat Energi Habis (*Moment of Truth* — UX-01):** Waktu tunggu 4 jam per unit energi membuat pengguna berhenti belajar di tengah sesi.
-2. **Ketiadaan Pengantar Tata Bahasa & Pembahasan Salah (UX-02):** Pengguna menebak jawaban tanpa ringkasan rumus awal dan tanpa pembahasan singkat saat keliru.
-3. **Sistem *Streak* Kaku Tanpa Mode Darurat (UX-03):** Rekor *streak* ratusan hari padam saat sakit atau menghadapi ujian mendadak.
-4. **Interupsi Pop-up Promosi Berulang (UX-04):** Penawaran *Super Duolingo* berulang memicu kecemasan tagihan dan merusak fokus.
-5. **Bug Audio *Listening* & Penumpukan *Cache* (UX-05):** Audio gagal berbunyi mengorbankan poin/energi pengguna, dan penumpukan *cache* memperlambat perangkat.
+### Berkas Wajib (`Point 4.1 – 4.10`)
+- **[README.md](./README.md) (`4.1`)** — PRD lengkap (`v1.1`) dalam bentuk `README.md`.
+- **[CHANGELOG.md](./CHANGELOG.md) (`4.2`)** — Riwayat perubahan proyek.
+- **[ACCEPTANCE-CRITERIA.md](./ACCEPTANCE-CRITERIA.md) (`4.3`)** — Kriteria penerimaan `US-01`–`US-05` & regresi P1–P3.
+- **[AGENTS.md](./AGENTS.md) (`4.4`)** — Instruksi kerja & *UX Guardrails*.
+- **[DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md) (`4.5`)** — Token desain Duolingo, komponen 3D, & grid responsif.
+- **[INTERACTION-SPEC.md](./INTERACTION-SPEC.md) (`4.6`)** — Alur interaksi 6 layar, *state machine*, & mitigasi audio 1-klik.
+- **[UX-SPEC.md](./UX-SPEC.md) (`4.7`)** — Spesifikasi psikologis UX, *anti-dark-pattern*, & *microcopy*.
+- **Project (`4.8`):** `database.sql`, `config/database.php`, `includes/`, `assets/`, `index.php`, `grammar.php`, `lesson.php`, `refill.php`, `summary.php`, `notes.php`, `pause.php`, `profile.php`, & `tests/ux_acceptance_test.php`.
+- **[PERBANDINGAN-PRD-VS-UX-SKILL.md](./PERBANDINGAN-PRD-VS-UX-SKILL.md) (`4.10`)** — Perbandingan mendalam *PRD Only* vs *PRD+UX Skill*.
 
 ---
 
-## 2. Tujuan Produk, Persona, & Indikator Keberhasilan (*KPIs*)
+## 1. Ringkasan Eksekutif & Latar Belakang Masalah (*Problem Statement*)
 
-- **Target Persona:** **Rizky Ramadhan** (21 tahun, mahasiswa / pelajar mandiri pengguna akun gratis yang belajar konsisten setiap hari).
+Berdasarkan observasi ulasan pengguna nyata (U1–U5, Worksheet 5) dan *User Journey Map* (Worksheet 7), pelajar mandiri pengguna akun gratis mengalami 5 hambatan utama:
+1. **Pemutusan Sesi Sepihak Akibat Baterai/Energi (`UX-01`):** Energi cepat habis saat berbuat salah dan butuh waktu tunggu 4 jam.
+2. **Ketiadaan Pengantar Tata Bahasa & Pembahasan Salah (`UX-02`):** Soal muncul tanpa ringkasan rumus awal maupun penjelasan korektif saat keliru.
+3. **Sistem *Streak* Kaku (`UX-03`):** Rekor ratusan hari padam saat sakit/ujian/darurat.
+4. **Interupsi Pop-up Promosi Berulang (`UX-04`):** Modal penawaran *Super Duolingo* mengganggu fokus belajar dan memicu cemas biaya tersembunyi.
+5. **Bug Audio *Listening* & Penumpukan *Cache* (`UX-05`):** Audio gagal bersuara merugikan skor pengguna dan penumpukan *cache* memperlambat aplikasi.
 
-| Aspek UX (*Success Metric*) | Kondisi Awal (*Baseline*) | Target Keberhasilan (*Goal*) |
+---
+
+## 2. Tujuan Produk, Persona, & KPIs
+
+- **Persona:** Rizky Ramadhan (21 tahun, mahasiswa / pelajar mandiri pengguna akun gratis harian).
+
+| Aspek UX | Baseline | Target |
 |---|---|---|
-| **Session Completion Rate** | Sesi terhenti paksa saat energi `0/5`. | Minimal **80%** pengguna melanjutkan sesi melalui *Practice to Refill*. |
-| **Grammar Comprehension** | Pengguna menebak tanpa rumus & pembahasan. | Kesalahan berulang turun **40%** setelah membuka kartu *Grammar Notes*. |
-| **Streak Retention** | Rekor *streak* ratusan hari hangus saat sakit. | Pemulihan aktivitas pasca-sakit naik hingga **90%**. |
-| **Session Reliability & Freedom** | Interupsi pop-up & error audio memotong energi. | **0 pop-up** di beranda/tengah soal; gagal audio `< 1%` (1-klik ganti teks tanpa penalti). |
+| **Session Completion Rate** | Terhenti saat energi `0/5`. | ≥ **80%** melanjutkan sesi via kuis kilat. |
+| **Grammar Comprehension** | Menebak tanpa teori. | Kesalahan berulang turun **40%**. |
+| **Streak Retention** | *Streak* padam saat sakit. | Pemulihan aktivitas pasca-sakit naik **90%**. |
+| **Session Reliability** | Pop-up & error audio. | **0 pop-up** di tengah sesi; gagal audio `< 1%`. |
 
 ---
 
-## 3. Kebutuhan Inti UX & *User Stories* (`UX-01` – `UX-05` / `US-01` – `US-05`)
+## 3. Pemetaan Kebutuhan (`Insight → Need → Requirement`) & *User Stories* (`US-01` – `US-05`)
 
-| Kode | Prioritas MoSCoW | Ringkasan Kebutuhan & Aturan Desain |
+| Kode | Prioritas | *User Story* & Kebutuhan Fungsional | Kriteria Penerimaan Inti |
+|---|---|---|---|
+| **UX-01 / US-01** | **Must-Have** | Pemulihan energi instan (*Practice to Refill*) saat `0/5` tanpa menunggu berjam-jam. | Tombol sejajar info langganan; kuis **3 soal** tanpa penalti menambah **+2 energi**; kembali tepat ke nomor soal terakhir; tersedia tombol batal (`✕`) & banner cepat di HP. |
+| **UX-02 / US-02** | **Must-Have** | *Scaffolding* tata bahasa sebelum/saat latihan & koreksi salah edukatif. | `Catatan Tata Bahasa` tersedia pra-sesi & via `? Tata Bahasa` tanpa reset; koreksi salah **maks. 2 kalimat** tercatat di tab `Ulasan` dengan hitungan aktif sinkron. |
+| **UX-03 / US-03** | **Should-Have** | *Mode Jeda Streak* 1–3 hari saat sakit, ujian, atau darurat. | Bekukan rekor tanpa reset; label netral dinamis sesuai alasan; ikon header `🔥` → `🛡 Terjaga`. |
+| **UX-04 / US-04** | **Should-Have** | Navigasi bebas pop-up promosi & transparansi akun gratis. | **0 pop-up** di beranda/tengah soal; promo *Super Duolingo* maks **1×** di akhir sesi dgn `(✕)` aktif sejak `0 ms`; lencana `Akun Gratis Aktif — Tanpa Biaya`. |
+| **UX-05 / US-05** | **Maintenance** | Audio andal, ganti soal teks non-penalti, & manajemen memori `< 100 MB`. | Indikator status pemutaran + **1-klik** ganti soal audio ke teks tanpa potong energi + *auto-clean cache* `> 100 MB`. |
+
+---
+
+## 4. Spesifikasi 6 Layar & *UI States* (Terintegrasi UX Skill)
+
+1. **`index.php` (Beranda):** 3-kolom desktop (`sidebar + path + right rail`) & mobile (`topbar + banner energi < 5 + 4 tab: Belajar, Ulasan, Jeda, Profil`), urutan unit kronologis (`Unit 1` ringkas → `Unit 2` aktif → `Unit 3`).
+2. **`grammar.php` (Catatan Tata Bahasa):** Rumus inti + maskot berkacamata + perbandingan 2 kolom + contoh kalimat ber-audio + CTA kontekstual kembali ke soal aktif.
+3. **`lesson.php` (Latihan Soal):** Progress bar, `? Tata Bahasa`, kartu audio + **1-klik ganti soal teks**, tombol `Periksa Jawaban` otomatis *disabled* sebelum opsi dipilih, *bottom feedback drawer* maks. 2 kalimat, *toast* bawah non-blocking.
+4. **`refill.php` (Pemulihan Energi):** *Empty Energy State* `0/5`, tombol keluar `✕` di seluruh fase, kuis 3 soal tanpa penalti, `+2` energi & resume tepat di nomor soal terakhir.
+5. **`summary.php` (Ringkasan Sesi):** 3 kartu metrik (`XP`, `Akurasi`, `Streak`), ringkasan pelajaran yang selesai, promo *Super Duolingo* maks. 1× dgn `✕ Tutup`.
+6. **`pause.php` (Mode Jeda Streak) & `notes.php` (Ulasan) & `profile.php` (Profil/Cache):** Jeda 1–3 hari dengan copy netral, hitungan catatan aktif tersinkronisasi, dan manajemen *cache* lokal `< 100 MB`.
+
+---
+
+## 5. Perbandingan PRD Only vs PRD + UX Skill (`Point 4.10`)
+
+| Dimensi | PRD Only (`../prd-only/`) | PRD + UX Skill (`./`) |
 |---|---|---|
-| **UX-01 / US-01** | **Must-Have** | *Practice to Refill*: opsi gratis sejajar info langganan; kuis **3 soal** kilat tanpa penalti (`+2` energi); kembali tepat ke nomor soal terakhir; tombol batal (`✕`) selalu tersedia & banner isi ulang tampil jelas di HP. |
-| **UX-02 / US-02** | **Must-Have** | *Scaffolding* tata bahasa sebelum latihan & lewat `? Tata Bahasa` tanpa reset soal; koreksi salah maks. **2 kalimat** tersimpan otomatis ke daftar *Ulasan* dengan hitungan sinkron. |
-| **UX-03 / US-03** | **Should-Have** | *Mode Jeda Streak* 1–3 hari dengan pilihan alasan (sakit, ujian, urusan keluarga) & label dinamis netral; ikon api berubah menjadi perisai tenang (`🛡 Terjaga`). |
-| **UX-04 / US-04** | **Should-Have** | Kebijakan **0 pop-up** di beranda & tengah soal; penanda transparan `Akun Gratis Aktif — Tanpa Biaya`; penawaran *Super Duolingo* maks **1×** akhir sesi dengan tombol `(✕)` aktif dari detik ke-0. |
-| **UX-05 / US-05** | **Maintenance** | *Pre-check* status audio + pemutar normal/lambat; tombol **1-klik** `Audio bermasalah? Ganti langsung ke Soal Teks (Gratis)` tanpa potong energi; *auto-clean cache* `> 100 MB`. |
+| **Dokumen Kerja** | Hanya `README.md` (PRD) + `CHANGELOG.md`. | Lengkap 6 dokumen spesifikasi (`ACCEPTANCE-CRITERIA.md`, `AGENTS.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, `UX-SPEC.md`, `PERBANDINGAN...md`). |
+| **Visual & Responsivitas** | HTML/CSS polos 1 kolom. | *Design System* Duolingo (tombol 3D, *stepping-stone*, SVG maskot 5 ekspresi, 3-kolom desktop + 4-tab mobile). |
+| **Mitigasi Audio (`UX-05`)** | 2 langkah klik lewat reload konfirmasi. | **1 klik langsung** + indikator status suara & Web Audio chime. |
+| **Energi Mobile (`UX-01`)** | Tidak ada banner pemulihan di HP. | Banner cepat *"Kuota Energi X/5 • Isi Ulang (+2)"* saat `< 5` di HP. |
+| **Kontrol & Copywriting** | Kode internal bocor, tanpa `✕` di Refill, & `Mode Jeda Sakit` kaku. | **0 jargon developer**, tombol `✕` di Refill, tab `Ulasan` sinkron, & `Mode Jeda Streak` netral. |
+
+Detail lengkap ada di **[PERBANDINGAN-PRD-VS-UX-SKILL.md](./PERBANDINGAN-PRD-VS-UX-SKILL.md)**.
 
 ---
 
-## 4. Perbandingan PRD Only vs PRD + UX Skill (`Point 4.10 — Ringkasan`)
+## 6. Cara Menjalankan Website PHP & Uji Otomatis (`Point 4.9`)
 
-| Dimensi Evaluasi | Project PRD Only (`../prd-only/`) | Project PRD + UX Skill (`./`) |
-|---|---|---|
-| **Dokumen Spesifikasi** | Hanya `README.md` (PRD) + `CHANGELOG.md`. | Lengkap 6 dokumen kerja (`ACCEPTANCE-CRITERIA.md`, `AGENTS.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, `UX-SPEC.md`, `PERBANDINGAN...md`). |
-| **Sistem Visual & Hierarki** | HTML/CSS polos (tabel/kartu abu-abu standar), tanpa taktil tombol 3D atau jalur *stepping-stone*. | *Design System* penuh gaya Duolingo (tombol 3D *push-lip*, jalur unit, SVG maskot 5 ekspresi, responsif 3 kolom desktop & 4 tab mobile). |
-| **Mitigasi Audio Error (`UX-05`)** | Butuh **2 langkah klik** (*klik link error* → *buka kotak konfirmasi* → *klik konfirmasi*). | Langsung **1 klik** dari dalam kartu audio, mempertahankan progres & bebas potongan energi. |
-| **Discoverability Energi di Mobile** | Tidak ada banner pemulihan khusus di layar HP. | Banner cepat *"Kuota Energi X/5 • Isi Ulang (+2)"* tampil otomatis saat `< 5` di HP. |
-| **Kejelasan Istilah & Copywriting** | Terdapat kode internal PRD (`UX-01`, `PRD & WS 12`, `Mode Jeda Sakit` kaku). | Bersih dari jargon developer (`Bebas Pop-up Iklan`, `Ulasan`, `Mode Jeda Streak` dinamis sesuai alasan). |
-| **Umpan Balik Non-Blocking & Kontrol** | Reload penuh & tanpa tombol keluar di kuis refill. | Notifikasi *toast* di bawah layar (tidak menutupi header), tombol `✕` di kuis refill, serta tombol `Periksa` konsisten `disabled` sebelum dipilih. |
-
-Untuk analisis komparasi mendalam (termasuk sisi arsitektur database, efisiensi klik, & dampak skor kegunaan), baca [PERBANDINGAN-PRD-VS-UX-SKILL.md](./PERBANDINGAN-PRD-VS-UX-SKILL.md).
-
----
-
-## 5. Cara Menjalankan Website PHP (`Point 4.9`)
-
-1. **Jalankan via Laragon / XAMPP / PHP CLI:**
-   - Impor [`database.sql`](./database.sql) ke phpMyAdmin (`duofree_prd_ux_skill`) **atau** langsung jalankan server PHP (aplikasi otomatis menginisialisasi SQLite lokal `database/prd_ux_skill.sqlite` jika MySQL belum menyala):
-     ```bash
-     php -S 127.0.0.1:8082 -t prd-ux-skill
-     ```
-   - Buka `http://127.0.0.1:8082/` di browser.
-2. **Publikasi Online (`Link Website Live`):**
-   - Upload isi folder `prd-ux-skill/` ke hosting PHP + MySQL (mis. **InfinityFree** / **AwardSpace**) dan impor `database.sql`, atau ekspos Laragon lokal langsung via **Cloudflare Tunnel (`cloudflared tunnel --url http://127.0.0.1:8082`)** lalu tempelkan URL HTTPS aktifnya ke bagian atas README dan Worksheet 13.
+```bash
+php -S 127.0.0.1:8082 -t prd-ux-skill
+php prd-ux-skill/tests/ux_acceptance_test.php
+```
+Untuk *deployment* online permanen, impor `database.sql` ke MySQL hosting (mis. InfinityFree), sesuaikan kredensial `config/database.php`, lalu unggah folder `prd-ux-skill/` ke `htdocs/`.

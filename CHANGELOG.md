@@ -4,6 +4,13 @@ Catatan kronologis perubahan dokumen PRD, rancangan wireframe, dan prototipe int
 
 ---
 
+## [2.2.1] - 2026-12-19
+### Changed
+- Memindahkan **PRD v1.1 lengkap** langsung ke root [README.md](./README.md) serta melengkapi PRD penuh di `prd-only/README.md` dan `prd-ux-skill/README.md`.
+- Menyalin seluruh dokumen spesifikasi wajib (`ACCEPTANCE-CRITERIA.md`, `AGENTS.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, `UX-SPEC.md`, dan `PERBANDINGAN-PRD-VS-UX-SKILL.md`) langsung ke **root repositori** agar langsung terlihat saat membuka URL utama GitHub.
+
+---
+
 ## [2.2.0] - 2026-12-19
 ### Added
 - Paket lengkap pengumpulan **Penilaian Akhir (Worksheet 13)**:
